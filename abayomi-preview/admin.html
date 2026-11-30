@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chambers Admin · O. Abayomi &amp; Associates</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #070B12;
+      --bg-2: #0B1220;
+      --surface: #0D1726;
+      --line: rgba(198, 164, 104, 0.18);
+      --text: #F3EEE5;
+      --muted: #9FAEBF;
+      --accent: #C6A468;
+      --primary: #1B4A78;
+      --danger: #C45C5C;
+      --ok: #3E8F6A;
+      --radius: 10px;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; background: var(--bg); color: var(--text); font-family: Inter, system-ui, sans-serif; }
+    button, input, textarea, select { font-family: inherit; }
+    a { color: var(--accent); }
+    .login {
+      min-height: 100vh; display: grid; place-items: center; padding: 24px;
+      background: radial-gradient(1200px 600px at 80% -10%, rgba(27,74,120,.35), transparent 60%), var(--bg);
+    }
+    .login-card {
+      width: min(440px, 100%); background: var(--surface); border: 1px solid var(--line);
+      padding: 40px 36px; box-shadow: 0 30px 80px rgba(0,0,0,.35);
+    }
+    .login-kicker { letter-spacing: .22em; font-size: 11px; color: var(--accent); text-transform: uppercase; }
+    .login h1 { font-family: "Playfair Display", serif; font-weight: 500; font-size: 32px; margin: 10px 0 8px; }
+    .login p.sub { color: var(--muted); margin: 0 0 28px; line-height: 1.5; }
+    label.f { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+    input, textarea, select {
+      background: #08101B; border: 1px solid rgba(255,255,255,.08); color: var(--text);
+      padding: 12px 14px; border-radius: 6px; font-size: 15px; letter-spacing: 0; text-transform: none;
+    }
+    textarea { min-height: 92px; resize: vertical; line-height: 1.5; }
+    input:focus, textarea:focus, select:focus { outline: 1px solid var(--accent); border-color: var(--accent); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      border: 0; cursor: pointer; padding: 12px 18px; letter-spacing: .12em;
+      text-transform: uppercase; font-size: 12px; font-weight: 600;
+    }
+    .btn-primary { background: var(--accent); color: #1A1408; width: 100%; }
+    .btn-primary:hover { filter: brightness(1.05); }
+    .btn-ghost { background: transparent; color: var(--text); border: 1px solid var(--line); }
+    .btn-danger { background: transparent; color: var(--danger); border: 1px solid rgba(196,92,92,.4); }
+    .btn-small { padding: 8px 12px; font-size: 11px; width: auto; }
+    .err { color: #E7A0A0; font-size: 13px; min-height: 18px; margin: 0 0 12px; }
+    .app { display: grid; grid-template-columns: 260px 1fr; min-height: 100vh; }
+    .side {
+      background: var(--bg-2); border-right: 1px solid var(--line); padding: 28px 18px;
+      position: sticky; top: 0; height: 100vh; overflow: auto;
+    }
+    .side-brand { padding: 0 10px 22px; border-bottom: 1px solid var(--line); margin-bottom: 16px; }
+    .side-brand strong { display: block; font-size: 13px; letter-spacing: .14em; }
+    .side-brand span { color: var(--muted); font-size: 11px; letter-spacing: .16em; text-transform: uppercase; }
+    .nav-btn {
+      width: 100%; text-align: left; background: transparent; color: var(--muted);
+      border: 0; padding: 10px 12px; cursor: pointer; font-size: 13px; letter-spacing: .04em;
+      border-left: 2px solid transparent;
+    }
+    .nav-btn:hover { color: var(--text); background: rgba(255,255,255,.03); }
+    .nav-btn.active { color: var(--accent); border-left-color: var(--accent); background: rgba(198,164,104,.06); }
+    .nav-label { font-size: 10px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); padding: 16px 12px 6px; }
+    .main { display: flex; flex-direction: column; min-width: 0; }
+    .top {
+      display: flex; justify-content: space-between; align-items: center; gap: 16px;
+      padding: 18px 28px; border-bottom: 1px solid var(--line); background: rgba(7,11,18,.9);
+      position: sticky; top: 0; z-index: 5; backdrop-filter: blur(10px);
+    }
+    .top h2 { margin: 0; font-family: "Playfair Display", serif; font-size: 26px; font-weight: 500; }
+    .top-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    .who { color: var(--muted); font-size: 12px; }
+    .content { padding: 28px; padding-bottom: 120px; max-width: 980px; }
+    .help { color: var(--muted); font-size: 14px; line-height: 1.55; margin: 0 0 22px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--line); padding: 18px; margin-bottom: 14px; border-radius: var(--radius);
+    }
+    .card-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; }
+    .card-head h3 { margin: 0; font-size: 14px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+    .row-actions { display: flex; gap: 6px; }
+    .savebar {
+      position: sticky; bottom: 0; display: flex; justify-content: space-between; align-items: center;
+      gap: 16px; padding: 16px 28px; border-top: 1px solid var(--line); background: #0A1322;
+    }
+    .savebar .btn-primary { width: auto; min-width: 220px; }
+    .toast {
+      position: fixed; right: 24px; bottom: 24px; background: #143528; color: #D9F3E5;
+      border: 1px solid #2F6B4C; padding: 14px 18px; border-radius: 8px; display: none; z-index: 20;
+      box-shadow: 0 16px 40px rgba(0,0,0,.4);
+    }
+    .toast.show { display: block; }
+    .toast.bad { background: #3A1A1A; color: #F3D0D0; border-color: #7A3A3A; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid rgba(255,255,255,.06); vertical-align: top; }
+    th { color: var(--muted); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; }
+    .pill { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; padding: 3px 8px; border: 1px solid var(--line); color: var(--accent); }
+    .check { display: flex; align-items: center; gap: 8px; color: var(--text); text-transform: none; letter-spacing: 0; font-size: 14px; }
+    @media (max-width: 860px) {
+      .app { grid-template-columns: 1fr; }
+      .side { height: auto; position: relative; display: flex; flex-wrap: wrap; gap: 4px; }
+      .grid-2 { grid-template-columns: 1fr; }
+      .content, .top, .savebar { padding-left: 16px; padding-right: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="login" id="loginView">
+    <div class="login-card">
+      <div class="login-kicker">O. Abayomi &amp; Associates</div>
+      <h1>Chambers admin</h1>
+      <p class="sub">Sign in to change the live website. Anything you publish appears on the public site immediately.</p>
+      <form id="loginForm">
+        <label class="f">Email
+          <input type="email" id="loginEmail" autocomplete="username" value="soabayomi2013@gmail.com" required>
+        </label>
+        <label class="f">Password
+          <input type="password" id="loginPassword" autocomplete="current-password" required>
+        </label>
+        <p class="err" id="loginErr"></p>
+        <button class="btn btn-primary" type="submit">Enter chambers</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="app" id="appView" hidden>
+    <aside class="side" id="sidebar"></aside>
+    <div class="main">
+      <div class="top">
+        <div>
+          <h2 id="sectionTitle">Contacts</h2>
+          <div class="who" id="who"></div>
+        </div>
+        <div class="top-actions">
+          <a class="btn btn-ghost btn-small" href="./" target="_blank" rel="noopener">View live site</a>
+          <button class="btn btn-ghost btn-small" id="signOut" type="button">Sign out</button>
+        </div>
+      </div>
+      <div class="content" id="sectionRoot"></div>
+      <div class="savebar" id="saveBar">
+        <span class="who" id="saveHint">Publish writes to the live website at once.</span>
+        <button class="btn btn-primary" id="saveBtn" type="button">Publish this section</button>
+      </div>
+    </div>
+  </div>
+  <div class="toast" id="toast"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script>
+    (function () {
+      var cfg = window.OA_SUPABASE;
+      var sb = window.supabase.createClient(cfg.url, cfg.anonKey);
+      var state = {};
+      var current = 'contacts';
+      var dirty = false;
+
+      var SECTIONS = [
+        { id: 'contacts', group: 'Firm', label: 'Contacts & hours' },
+        { id: 'hero', group: 'Firm', label: 'Hero' },
+        { id: 'firm', group: 'Firm', label: 'The Firm' },
+        { id: 'practice', group: 'Practice', label: 'Practice areas' },
+        { id: 'approach', group: 'Practice', label: 'How we work' },
+        { id: 'ip', group: 'Practice', label: 'Intellectual property' },
+        { id: 'dispute', group: 'Practice', label: 'Dispute resolution' },
+        { id: 'team', group: 'Chambers', label: 'Team' },
+        { id: 'stats', group: 'Chambers', label: 'Figures' },
+        { id: 'gallery', group: 'Chambers', label: 'Gallery' },
+        { id: 'testimonials', group: 'Chambers', label: 'Testimonials' },
+        { id: 'notes', group: 'Chambers', label: 'Notes' },
+        { id: 'faq', group: 'Chambers', label: 'FAQ' },
+        { id: 'location', group: 'Site', label: 'Location' },
+        { id: 'contact', group: 'Site', label: 'Contact page' },
+        { id: 'footer', group: 'Site', label: 'Footer' },
+        { id: 'enquiries', group: 'Inbox', label: 'Enquiries' },
+        { id: 'account', group: 'Inbox', label: 'Password' }
+      ];
+
+      function esc(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+      function val(el) { return el ? el.value : ''; }
+      function copy() { return (state.settings && state.settings.copy) || {}; }
+      function setCopy(path, value) {
+        var c = Object.assign({}, copy());
+        var parts = path.split('.');
+        var cur = c;
+        for (var i = 0; i < parts.length - 1; i++) {
+          cur[parts[i]] = Object.assign({}, cur[parts[i]] || {});
+          cur = cur[parts[i]];
+        }
+        cur[parts[parts.length - 1]] = value;
+        state.settings.copy = c;
+      }
+      function getCopy(path, fallback) {
+        var cur = copy();
+        var parts = path.split('.');
+        for (var i = 0; i < parts.length; i++) {
+          if (!cur) return fallback || '';
+          cur = cur[parts[i]];
+        }
+        return cur == null ? (fallback || '') : cur;
+      }
+      function toast(msg, bad) {
+        var el = document.getElementById('toast');
+        el.textContent = msg;
+        el.className = 'toast show' + (bad ? ' bad' : '');
+        setTimeout(function () { el.classList.remove('show'); }, 3200);
+      }
+      function input(label, key, value, type) {
+        if (type === 'textarea') {
+          return '<label class="f">' + esc(label) + '<textarea data-k="' + esc(key) + '">' + esc(value) + '</textarea></label>';
+        }
+        return '<label class="f">' + esc(label) + '<input data-k="' + esc(key) + '" value="' + esc(value) + '"></label>';
+      }
+      function uuid() {
+        if (crypto.randomUUID) return crypto.randomUUID();
+        return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (c) {
+          var r = Math.random() * 16 | 0, v = c === 'x' ? r : (r & 0x3 | 0x8);
+          return v.toString(16);
+        });
+      }
+
+      function nav() {
+        var html = '<div class="side-brand"><strong>O. ABAYOMI</strong><span>Chambers desk</span></div>';
+        var last = '';
+        SECTIONS.forEach(function (s) {
+          if (s.group !== last) {
+            html += '<div class="nav-label">' + s.group + '</div>';
+            last = s.group;
+          }
+          html += '<button class="nav-btn' + (s.id === current ? ' active' : '') + '" data-sec="' + s.id + '" type="button">' + s.label + '</button>';
+        });
+        document.getElementById('sidebar').innerHTML = html;
+        document.getElementById('sidebar').onclick = async function (e) {
+          var btn = e.target.closest('[data-sec]');
+          if (!btn) return;
+          current = btn.getAttribute('data-sec');
+          if (current === 'enquiries') await loadEnquiries();
+          render();
+        };
+      }
+
+      function collectFields(root) {
+        root.querySelectorAll('[data-k]').forEach(function (el) {
+          var k = el.getAttribute('data-k');
+          var v = el.value;
+          if (k.indexOf('copy.') === 0) setCopy(k.slice(5), v);
+          else state.settings[k] = v;
+        });
+      }
+
+      function readCards(root, keys) {
+        var cards = [].slice.call(root.querySelectorAll('[data-item]'));
+        return cards.map(function (card, i) {
+          var row = { sort_order: i };
+          if (card.getAttribute('data-id')) row.id = card.getAttribute('data-id');
+          keys.forEach(function (k) {
+            var el = card.querySelector('[data-f="' + k + '"]');
+            if (!el) return;
+            if (el.type === 'checkbox') row[k] = el.checked;
+            else if (k === 'value') row[k] = parseInt(el.value, 10) || 0;
+            else row[k] = el.value;
+          });
+          return row;
+        });
+      }
+
+      function itemCard(item, fields, title) {
+        var body = fields.map(function (f) {
+          if (f.type === 'check') {
+            return '<label class="check"><input type="checkbox" data-f="' + f.key + '"' + (item[f.key] ? ' checked' : '') + '> ' + esc(f.label) + '</label>';
+          }
+          if (f.type === 'select') {
+            var opts = f.opts.map(function (o) {
+              return '<option value="' + esc(o) + '"' + (item[f.key] === o ? ' selected' : '') + '>' + esc(o) + '</option>';
+            }).join('');
+            return '<label class="f">' + esc(f.label) + '<select data-f="' + f.key + '">' + opts + '</select></label>';
+          }
+          return input(f.label, '', item[f.key] || '', f.type).replace('data-k=""', 'data-f="' + f.key + '"');
+        }).join('');
+        return '<div class="card" data-item data-id="' + esc(item.id || '') + '">'
+          + '<div class="card-head"><h3>' + esc(title) + '</h3>'
+          + '<div class="row-actions">'
+          + '<button class="btn btn-ghost btn-small" data-up type="button">Up</button>'
+          + '<button class="btn btn-ghost btn-small" data-down type="button">Down</button>'
+          + '<button class="btn btn-danger btn-small" data-del type="button">Remove</button>'
+          + '</div></div>' + body + '</div>';
+      }
+
+      var FACTORIES = {
+        practice_areas: function () { return { id: uuid(), title: '', description: '', visible: true }; },
+        practice_tags: function () { return { id: uuid(), label: '' }; },
+        process_steps: function () { return { id: uuid(), title: '', body: '' }; },
+        ip_items: function () { return { id: uuid(), label: '' }; },
+        dispute_cards: function () { return { id: uuid(), title: '', body: '', icon: 'scale' }; },
+        team_members: function () { return { id: uuid(), name: '', role: '', monogram: '', bio: '', group_name: 'Leadership & Counsel', is_support: false }; },
+        stats: function () { return { id: uuid(), value: 0, suffix: '', label: '' }; },
+        gallery_items: function () { return { id: uuid(), image_url: '', caption: '', alt: '', category: 'chambers' }; },
+        testimonials: function () { return { id: uuid(), quote: '', name: '', role: '' }; },
+        notes: function () { return { id: uuid(), category: '', read_time: '', title: '', excerpt: '' }; },
+        faqs: function () { return { id: uuid(), question: '', answer: '' }; }
+      };
+      var LIST_FIELDS = {
+        practice_areas: [{ key: 'title' }, { key: 'description' }, { key: 'visible' }],
+        practice_tags: [{ key: 'label' }],
+        process_steps: [{ key: 'title' }, { key: 'body' }],
+        ip_items: [{ key: 'label' }],
+        dispute_cards: [{ key: 'title' }, { key: 'body' }, { key: 'icon' }],
+        team_members: [{ key: 'name' }, { key: 'role' }, { key: 'monogram' }, { key: 'bio' }, { key: 'group_name' }, { key: 'is_support' }],
+        stats: [{ key: 'value' }, { key: 'suffix' }, { key: 'label' }],
+        gallery_items: [{ key: 'image_url' }, { key: 'caption' }, { key: 'alt' }, { key: 'category' }],
+        testimonials: [{ key: 'quote' }, { key: 'name' }, { key: 'role' }],
+        notes: [{ key: 'category' }, { key: 'read_time' }, { key: 'title' }, { key: 'excerpt' }],
+        faqs: [{ key: 'question' }, { key: 'answer' }]
+      };
+
+      function harvestTable(table) {
+        var wrap = document.querySelector('[data-list="' + table + '"]');
+        if (!wrap) return state[table] || [];
+        var keys = (LIST_FIELDS[table] || []).map(function (f) { return f.key; });
+        state[table] = readCards(wrap, keys);
+        return state[table];
+      }
+
+      function harvestVisibleLists() {
+        document.querySelectorAll('[data-list]').forEach(function (wrap) {
+          harvestTable(wrap.getAttribute('data-list'));
+        });
+      }
+
+      function sectionHtml() {
+        var s = state.settings || {};
+        if (current === 'contacts') {
+          return '<p class="help">Telephone, email, address and hours used across the whole website — utility bar, contact page, footer and WhatsApp.</p>'
+            + '<div class="grid-2">'
+            + input('Firm name', 'firm_name', s.firm_name)
+            + input('Strapline', 'firm_short', s.firm_short)
+            + input('Principal', 'principal_name', s.principal_name)
+            + input('Established', 'established', s.established)
+            + input('Primary phone (digits, with country code)', 'phone_primary', s.phone_primary)
+            + input('Primary phone (display)', 'phone_primary_display', s.phone_primary_display)
+            + input('Second phone (digits)', 'phone_secondary', s.phone_secondary)
+            + input('Second phone (display)', 'phone_secondary_display', s.phone_secondary_display)
+            + input('Email', 'email', s.email)
+            + input('WhatsApp number (no +)', 'whatsapp', s.whatsapp)
+            + input('Instagram URL', 'instagram_url', s.instagram_url)
+            + input('Instagram handle', 'instagram_handle', s.instagram_handle)
+            + input('City line', 'city_label', s.city_label)
+            + input('Maps search', 'maps_query', s.maps_query)
+            + input('Hours (display)', 'hours_display', s.hours_display)
+            + input('Opens (minutes from midnight, 09:00 = 540)', 'hours_open_min', s.hours_open_min)
+            + input('Closes (minutes from midnight, 17:00 = 1020)', 'hours_close_min', s.hours_close_min)
+            + '</div>'
+            + input('Full address (one line per row)', 'address_html', s.address_html, 'textarea')
+            + input('Short address', 'address_short', s.address_short, 'textarea');
+        }
+        if (current === 'hero') {
+          return '<p class="help">The first screen visitors see. Keep the headline short.</p>'
+            + input('Eyebrow', 'copy.hero.eyebrow', getCopy('hero.eyebrow'))
+            + '<div class="grid-2">'
+            + input('Headline', 'copy.hero.title', getCopy('hero.title'))
+            + input('Headline emphasis', 'copy.hero.titleEm', getCopy('hero.titleEm'))
+            + '</div>'
+            + input('Introduction', 'copy.hero.copy', getCopy('hero.copy'), 'textarea')
+            + input('Image URL', 'copy.hero.image', getCopy('hero.image'))
+            + input('Vertical caption', 'copy.hero.vertical', getCopy('hero.vertical'))
+            + '<div class="grid-2">'
+            + input('Badge label', 'copy.hero.badgeLabel', getCopy('hero.badgeLabel'))
+            + input('Badge word', 'copy.hero.badgeBig', getCopy('hero.badgeBig'))
+            + '</div>'
+            + input('Badge line', 'copy.hero.badgeSmall', getCopy('hero.badgeSmall'));
+        }
+        if (current === 'firm') {
+          return '<p class="help">About the practice. The longer note sits behind “Read the full note”.</p>'
+            + '<div class="grid-2">'
+            + input('Title', 'copy.firm.title', getCopy('firm.title'))
+            + input('Title emphasis', 'copy.firm.titleEm', getCopy('firm.titleEm'))
+            + '</div>'
+            + input('Title ending', 'copy.firm.titleTail', getCopy('firm.titleTail'))
+            + input('Lead paragraph', 'copy.firm.lede', getCopy('firm.lede'), 'textarea')
+            + input('Second paragraph', 'copy.firm.body', getCopy('firm.body'), 'textarea')
+            + input('Full note (blank line between paragraphs)', 'copy.firm.more', getCopy('firm.more'), 'textarea')
+            + input('Quote', 'copy.firm.quote', getCopy('firm.quote'), 'textarea')
+            + input('Quote credit', 'copy.firm.cite', getCopy('firm.cite'));
+        }
+        if (current === 'practice') {
+          return '<p class="help">Core instructions on the practice list. Add or remove rows as the docket changes.</p>'
+            + input('Title', 'copy.practice.title', getCopy('practice.title'))
+            + input('Title emphasis', 'copy.practice.titleEm', getCopy('practice.titleEm'))
+            + input('Lead', 'copy.practice.lead', getCopy('practice.lead'), 'textarea')
+            + input('Footnote', 'copy.practice.note', getCopy('practice.note'), 'textarea')
+            + '<h3 class="nav-label">Practice list</h3>'
+            + '<div data-list="practice_areas">'
+            + (state.practice_areas || []).map(function (row, i) {
+              return itemCard(row, [
+                { key: 'title', label: 'Name' },
+                { key: 'description', label: 'Description', type: 'textarea' },
+                { key: 'visible', label: 'Show on the site', type: 'check' }
+              ], '0' + (i + 1) + '  ' + (row.title || 'Area'));
+            }).join('')
+            + '</div>'
+            + '<button class="btn btn-ghost" data-add="practice_areas" type="button">Add practice area</button>'
+            + '<h3 class="nav-label">Secondary tags</h3>'
+            + '<div data-list="practice_tags">'
+            + (state.practice_tags || []).map(function (row, i) {
+              return itemCard(row, [{ key: 'label', label: 'Tag' }], 'Tag ' + (i + 1));
+            }).join('')
+            + '</div>'
+            + '<button class="btn btn-ghost" data-add="practice_tags" type="button">Add tag</button>';
+        }
+        if (current === 'approach') {
+          return '<p class="help">The four-step method.</p>'
+            + input('Title', 'copy.approach.title', getCopy('approach.title'))
+            + input('Title emphasis', 'copy.approach.titleEm', getCopy('approach.titleEm'))
+            + input('Lead', 'copy.approach.lead', getCopy('approach.lead'), 'textarea')
+            + input('Quote', 'copy.approach.quote', getCopy('approach.quote'), 'textarea')
+            + '<div data-list="process_steps">'
+            + (state.process_steps || []).map(function (row, i) {
+              return itemCard(row, [
+                { key: 'title', label: 'Step title' },
+                { key: 'body', label: 'Copy', type: 'textarea' }
+              ], 'Step ' + (i + 1));
+            }).join('')
+            + '</div>'
+            + '<button class="btn btn-ghost" data-add="process_steps" type="button">Add step</button>';
+        }
+        if (current === 'ip') {
+          return '<p class="help">Intellectual property block.</p>'
+            + input('Title', 'copy.ip.title', getCopy('ip.title'))
+            + input('Title emphasis', 'copy.ip.titleEm', getCopy('ip.titleEm'))
+            + input('Copy', 'copy.ip.copy', getCopy('ip.copy'), 'textarea')
+            + input('Image URL', 'copy.ip.image', getCopy('ip.image'))
+            + '<div data-list="ip_items">'
+            + (state.ip_items || []).map(function (row, i) {
+              return itemCard(row, [{ key: 'label', label: 'Service' }], 'Item ' + (i + 1));
+            }).join('')
+            + '</div>'
+            + '<button class="btn btn-ghost" data-add="ip_items" type="button">Add IP service</button>';
+        }
+        if (current === 'dispute') {
+          return '<p class="help">Mediation, arbitration and litigation cards.</p>'
+            + input('Title', 'copy.dispute.title', getCopy('dispute.title'))
+            + input('Title emphasis', 'copy.dispute.titleEm', getCopy('dispute.titleEm'))
+            + input('Lead', 'copy.dispute.lead', getCopy('dispute.lead'), 'textarea')
+            + '<div data-list="dispute_cards">'
+            + (state.dispute_cards || []).map(function (row, i) {
+              return itemCard(row, [
+                { key: 'title', label: 'Title' },
+                { key: 'body', label: 'Copy', type: 'textarea' },
+                { key: 'icon', label: 'Icon', type: 'select', opts: ['scale', 'gavel', 'brief'] }
+              ], 'Card ' + (i + 1));
+            }).join('')
+            + '</div>'
+            + '<button class="btn btn-ghost" data-add="dispute_cards" type="button">Add card</button>';
+        }
+        if (current === 'team') {
+          return '<p class="help">All staff of the firm. Tick “Support staff” for chambers administration.</p>'
+            + input('Title', 'copy.team.title', getCopy('team.title'))
+            + input('Title emphasis', 'copy.team.titleEm', getCopy('team.titleEm'))
+            + input('Lead', 'copy.team.lead', getCopy('team.lead'), 'textarea')
+            + input('Closing note', 'copy.team.note', getCopy('team.note'), 'textarea')
+            + '<div class="grid-2">'
+            + input('Counsel group label', 'copy.team.groupLead', getCopy('team.groupLead'))
+            + input('Support group label', 'copy.team.groupSupport', getCopy('team.groupSupport'))
+            + '</div>'
+            + '<div data-list="team_members">'
+            + (state.team_members || []).map(function (row, i) {
+              return itemCard(row, [
+                { key: 'name', label: 'Name' },
+                { key: 'role', label: 'Role' },
+                { key: 'monogram', label: 'Monogram (two letters)' },
+                { key: 'bio', label: 'Bio', type: 'textarea' },
+                { key: 'group_name', label: 'Group name' },
+                { key: 'is_support', label: 'Support staff', type: 'check' }
+              ], row.name || ('Person ' + (i + 1)));
+            }).join('')
+            + '</div>'
+            + '<button class="btn btn-ghost" data-add="team_members" type="button">Add staff</button>';
+        }
+        if (current === 'stats') {
+          return '<p class="help">The figures band. Suffix is optional — use + or h.</p>'
+            + '<div data-list="stats">'
+            + (state.stats || []).map(function (row, i) {
+              return itemCard(row, [
+                { key: 'value', label: 'Number' },
+                { key: 'suffix', label: 'Suffix' },
+                { key: 'label', label: 'Label' }
+              ], row.label || ('Figure ' + (i + 1)));
+            }).join('')
+            + '</div>'
+            + '<button class="btn btn-ghost" data-add="stats" type="button">Add figure</button>';
+        }
+        if (current === 'gallery') {
+          return '<p class="help">Paste image URLs. Category must be court, chambers or client.</p>'
+            + input('Title', 'copy.gallery.title', getCopy('gallery.title'))
+            + input('Title emphasis', 'copy.gallery.titleEm', getCopy('gallery.titleEm'))
+            + input('Lead', 'copy.gallery.lead', getCopy('gallery.lead'), 'textarea')
+            + '<div data-list="gallery_items">'
+            + (state.gallery_items || []).map(function (row, i) {
+              return itemCard(row, [
+                { key: 'image_url', label: 'Image URL' },
+                { key: 'caption', label: 'Caption' },
+                { key: 'alt', label: 'Alt text' },
+                { key: 'category', label: 'Category', type: 'select', opts: ['court', 'chambers', 'client'] }
+              ], row.caption || ('Image ' + (i + 1)));
+            }).join('')
+            + '</div>'
+            + '<button class="btn btn-ghost" data-add="gallery_items" type="button">Add image</button>';
+        }
+        if (current === 'testimonials') {
+          return '<p class="help">Client remarks. Keep them short and attributable.</p>'
+            + input('Title', 'copy.testimonials.title', getCopy('testimonials.title'))
+            + input('Title emphasis', 'copy.testimonials.titleEm', getCopy('testimonials.titleEm'))
+            + '<div data-list="testimonials">'
+            + (state.testimonials || []).map(function (row, i) {
+              return itemCard(row, [
+                { key: 'quote', label: 'Quote', type: 'textarea' },
+                { key: 'name', label: 'Name' },
+                { key: 'role', label: 'Role / location' }
+              ], row.name || ('Client ' + (i + 1)));
+            }).join('')
+            + '</div>'
+            + '<button class="btn btn-ghost" data-add="testimonials" type="button">Add testimonial</button>';
+        }
+        if (current === 'notes') {
+          return '<p class="help">Plain-language legal notes.</p>'
+            + input('Title', 'copy.notes.title', getCopy('notes.title'))
+            + input('Title emphasis', 'copy.notes.titleEm', getCopy('notes.titleEm'))
+            + input('Lead', 'copy.notes.lead', getCopy('notes.lead'), 'textarea')
+            + '<div data-list="notes">'
+            + (state.notes || []).map(function (row, i) {
+              return itemCard(row, [
+                { key: 'category', label: 'Category' },
+                { key: 'read_time', label: 'Read time' },
+                { key: 'title', label: 'Title' },
+                { key: 'excerpt', label: 'Excerpt', type: 'textarea' }
+              ], row.title || ('Note ' + (i + 1)));
+            }).join('')
+            + '</div>'
+            + '<button class="btn btn-ghost" data-add="notes" type="button">Add note</button>';
+        }
+        if (current === 'faq') {
+          return '<p class="help">Questions clients ask before they instruct the firm.</p>'
+            + input('Title', 'copy.faq.title', getCopy('faq.title'))
+            + input('Title emphasis', 'copy.faq.titleEm', getCopy('faq.titleEm'))
+            + input('Intro', 'copy.faq.intro', getCopy('faq.intro'), 'textarea')
+            + '<div data-list="faqs">'
+            + (state.faqs || []).map(function (row, i) {
+              return itemCard(row, [
+                { key: 'question', label: 'Question' },
+                { key: 'answer', label: 'Answer', type: 'textarea' }
+              ], 'Q' + (i + 1));
+            }).join('')
+            + '</div>'
+            + '<button class="btn btn-ghost" data-add="faqs" type="button">Add question</button>';
+        }
+        if (current === 'location') {
+          return '<p class="help">Location block. Address itself is edited under Contacts.</p>'
+            + input('Title', 'copy.location.title', getCopy('location.title'))
+            + input('Title emphasis', 'copy.location.titleEm', getCopy('location.titleEm'))
+            + input('Pin label', 'copy.location.pin', getCopy('location.pin'))
+            + input('Image URL', 'copy.location.image', getCopy('location.image'));
+        }
+        if (current === 'contact') {
+          return '<p class="help">The enquiry page headline. Phone and email come from Contacts.</p>'
+            + input('Title', 'copy.contact.title', getCopy('contact.title'))
+            + input('Title emphasis', 'copy.contact.titleEm', getCopy('contact.titleEm'))
+            + input('Copy', 'copy.contact.copy', getCopy('contact.copy'), 'textarea');
+        }
+        if (current === 'footer') {
+          return '<p class="help">Footer lines and the scrolling capacities band (separate with | ).</p>'
+            + input('Tagline', 'copy.footer.tagline', getCopy('footer.tagline'), 'textarea')
+            + input('Copyright', 'copy.footer.copyright', getCopy('footer.copyright'))
+            + input('Disclaimer', 'copy.footer.disclaimer', getCopy('footer.disclaimer'), 'textarea')
+            + input('Capacities (pipe-separated)', 'copy.capacities', getCopy('capacities'), 'textarea');
+        }
+        if (current === 'enquiries') {
+          var rows = state.enquiries || [];
+          if (!rows.length) return '<p class="help">No enquiries yet. New form submissions from the website land here.</p>';
+          return '<p class="help">Messages sent through the website form. WhatsApp still opens for the client; this is your record.</p>'
+            + '<table><thead><tr><th>When</th><th>Client</th><th>Service</th><th>Message</th><th></th></tr></thead><tbody>'
+            + rows.map(function (r) {
+              var when = r.created_at ? new Date(r.created_at).toLocaleString() : '';
+              return '<tr>'
+                + '<td>' + esc(when) + '<br><span class="pill">' + esc(r.status) + '</span></td>'
+                + '<td>' + esc(r.full_name) + '<br>' + esc(r.phone) + '<br>' + esc(r.email) + '</td>'
+                + '<td>' + esc(r.service) + '</td>'
+                + '<td>' + esc(r.message) + '</td>'
+                + '<td><button class="btn btn-ghost btn-small" data-enq="' + esc(r.id) + '" type="button">Mark seen</button></td>'
+                + '</tr>';
+            }).join('') + '</tbody></table>';
+        }
+        if (current === 'account') {
+          return '<p class="help">Change the chambers login password. Use at least 8 characters.</p>'
+            + '<label class="f">New password <input type="password" id="newPass" autocomplete="new-password"></label>'
+            + '<label class="f">Confirm password <input type="password" id="newPass2" autocomplete="new-password"></label>';
+        }
+        return '';
+      }
+
+      function render() {
+        nav();
+        var meta = SECTIONS.filter(function (s) { return s.id === current; })[0];
+        document.getElementById('sectionTitle').textContent = meta ? meta.label : '';
+        var root = document.getElementById('sectionRoot');
+        root.innerHTML = sectionHtml();
+        var hideSave = current === 'enquiries';
+        document.getElementById('saveBar').style.display = hideSave ? 'none' : 'flex';
+        document.getElementById('saveHint').textContent = current === 'account'
+          ? 'This updates the login password only.'
+          : 'Publish writes to the live website at once.';
+        document.getElementById('saveBtn').textContent = current === 'account' ? 'Update password' : 'Publish this section';
+
+        root.onclick = async function (e) {
+          var enq = e.target.closest('[data-enq]');
+          if (enq) {
+            var { error } = await sb.from('enquiries').update({ status: 'seen' }).eq('id', enq.getAttribute('data-enq'));
+            if (error) return toast(error.message, true);
+            await loadEnquiries();
+            render();
+            toast('Marked seen.');
+            return;
+          }
+          var add = e.target.closest('[data-add]');
+          if (add) {
+            collectFields(root);
+            harvestVisibleLists();
+            var tableAdd = add.getAttribute('data-add');
+            if (!state[tableAdd]) state[tableAdd] = [];
+            state[tableAdd].push(FACTORIES[tableAdd]());
+            render();
+            return;
+          }
+          var card = e.target.closest('[data-item]');
+          if (!card) return;
+          var wrap = card.closest('[data-list]');
+          if (!wrap) return;
+          var table = wrap.getAttribute('data-list');
+          collectFields(root);
+          harvestVisibleLists();
+          var items = state[table] || [];
+          var idx = [].indexOf.call(wrap.querySelectorAll('[data-item]'), card);
+          if (idx < 0) return;
+          if (e.target.closest('[data-del]')) {
+            items.splice(idx, 1);
+            state[table] = items;
+            render();
+          } else if (e.target.closest('[data-up]') && idx > 0) {
+            var t = items[idx - 1]; items[idx - 1] = items[idx]; items[idx] = t;
+            state[table] = items; render();
+          } else if (e.target.closest('[data-down]') && idx < items.length - 1) {
+            var u = items[idx + 1]; items[idx + 1] = items[idx]; items[idx] = u;
+            state[table] = items; render();
+          }
+        };
+      }
+
+      async function saveList(table) {
+        var rows = harvestTable(table).map(function (row, i) {
+          row.sort_order = i;
+          if (!row.id) row.id = uuid();
+          return row;
+        });
+        var existing = await sb.from(table).select('id');
+        if (existing.error) throw existing.error;
+        var keep = {};
+        rows.forEach(function (r) { keep[r.id] = true; });
+        var gone = (existing.data || []).map(function (r) { return r.id; }).filter(function (id) { return !keep[id]; });
+        if (gone.length) {
+          var del = await sb.from(table).delete().in('id', gone);
+          if (del.error) throw del.error;
+        }
+        if (rows.length) {
+          var up = await sb.from(table).upsert(rows);
+          if (up.error) throw up.error;
+        }
+        state[table] = rows;
+      }
+
+      async function saveSettingsFromForm() {
+        collectFields(document.getElementById('sectionRoot'));
+        var s = state.settings;
+        s.hours_open_min = parseInt(s.hours_open_min, 10) || 540;
+        s.hours_close_min = parseInt(s.hours_close_min, 10) || 1020;
+        var payload = {
+          firm_name: s.firm_name,
+          firm_short: s.firm_short,
+          principal_name: s.principal_name,
+          established: s.established,
+          phone_primary: s.phone_primary,
+          phone_primary_display: s.phone_primary_display,
+          phone_secondary: s.phone_secondary,
+          phone_secondary_display: s.phone_secondary_display,
+          email: s.email,
+          whatsapp: s.whatsapp,
+          instagram_url: s.instagram_url,
+          instagram_handle: s.instagram_handle,
+          city_label: s.city_label,
+          address_html: s.address_html,
+          address_short: s.address_short,
+          maps_query: s.maps_query,
+          hours_display: s.hours_display,
+          hours_open_min: s.hours_open_min,
+          hours_close_min: s.hours_close_min,
+          copy: s.copy
+        };
+        var { error } = await sb.from('firm_settings').update(payload).eq('id', 1);
+        if (error) throw error;
+      }
+
+      async function publish() {
+        var btn = document.getElementById('saveBtn');
+        btn.disabled = true;
+        try {
+          if (current === 'account') {
+            var a = document.getElementById('newPass').value;
+            var b = document.getElementById('newPass2').value;
+            if (a.length < 8) throw new Error('Use at least 8 characters.');
+            if (a !== b) throw new Error('The two passwords do not match.');
+            var res = await sb.auth.updateUser({ password: a });
+            if (res.error) throw res.error;
+            toast('Password updated.');
+            return;
+          }
+          if (current === 'practice') {
+            collectFields(document.getElementById('sectionRoot'));
+            await saveSettingsFromForm();
+            await saveList('practice_areas', [{ key: 'title' }, { key: 'description' }, { key: 'visible' }]);
+            await saveList('practice_tags', [{ key: 'label' }]);
+          } else if (current === 'approach') {
+            collectFields(document.getElementById('sectionRoot'));
+            await saveSettingsFromForm();
+            await saveList('process_steps', [{ key: 'title' }, { key: 'body' }]);
+          } else if (current === 'ip') {
+            collectFields(document.getElementById('sectionRoot'));
+            await saveSettingsFromForm();
+            await saveList('ip_items', [{ key: 'label' }]);
+          } else if (current === 'dispute') {
+            collectFields(document.getElementById('sectionRoot'));
+            await saveSettingsFromForm();
+            await saveList('dispute_cards', [{ key: 'title' }, { key: 'body' }, { key: 'icon' }]);
+          } else if (current === 'team') {
+            collectFields(document.getElementById('sectionRoot'));
+            await saveSettingsFromForm();
+            await saveList('team_members', [{ key: 'name' }, { key: 'role' }, { key: 'monogram' }, { key: 'bio' }, { key: 'group_name' }, { key: 'is_support' }]);
+          } else if (current === 'stats') {
+            await saveList('stats', [{ key: 'value' }, { key: 'suffix' }, { key: 'label' }]);
+          } else if (current === 'gallery') {
+            collectFields(document.getElementById('sectionRoot'));
+            await saveSettingsFromForm();
+            await saveList('gallery_items', [{ key: 'image_url' }, { key: 'caption' }, { key: 'alt' }, { key: 'category' }]);
+          } else if (current === 'testimonials') {
+            collectFields(document.getElementById('sectionRoot'));
+            await saveSettingsFromForm();
+            await saveList('testimonials', [{ key: 'quote' }, { key: 'name' }, { key: 'role' }]);
+          } else if (current === 'notes') {
+            collectFields(document.getElementById('sectionRoot'));
+            await saveSettingsFromForm();
+            await saveList('notes', [{ key: 'category' }, { key: 'read_time' }, { key: 'title' }, { key: 'excerpt' }]);
+          } else if (current === 'faq') {
+            collectFields(document.getElementById('sectionRoot'));
+            await saveSettingsFromForm();
+            await saveList('faqs', [{ key: 'question' }, { key: 'answer' }]);
+          } else {
+            await saveSettingsFromForm();
+          }
+          toast('Live on the website.');
+        } catch (err) {
+          toast(err.message || 'Could not publish.', true);
+        } finally {
+          btn.disabled = false;
+        }
+      }
+
+      async function loadAll() {
+        var tables = ['practice_areas', 'practice_tags', 'process_steps', 'ip_items', 'dispute_cards', 'team_members', 'stats', 'gallery_items', 'testimonials', 'notes', 'faqs'];
+        var settings = await sb.from('firm_settings').select('*').eq('id', 1).maybeSingle();
+        if (settings.error) throw settings.error;
+        state.settings = settings.data || {};
+        if (!state.settings.copy) state.settings.copy = {};
+        for (var i = 0; i < tables.length; i++) {
+          var res = await sb.from(tables[i]).select('*').order('sort_order');
+          if (res.error) throw res.error;
+          state[tables[i]] = res.data || [];
+        }
+        await loadEnquiries();
+      }
+
+      async function loadEnquiries() {
+        var res = await sb.from('enquiries').select('*').order('created_at', { ascending: false }).limit(100);
+        if (!res.error) state.enquiries = res.data || [];
+      }
+
+      async function showApp(session) {
+        document.getElementById('loginView').hidden = true;
+        document.getElementById('appView').hidden = false;
+        document.getElementById('who').textContent = session.user.email;
+        await loadAll();
+        render();
+      }
+
+      document.getElementById('saveBtn').addEventListener('click', publish);
+      document.getElementById('signOut').addEventListener('click', async function () {
+        await sb.auth.signOut();
+        location.reload();
+      });
+      document.getElementById('loginForm').addEventListener('submit', async function (e) {
+        e.preventDefault();
+        var err = document.getElementById('loginErr');
+        err.textContent = '';
+        var email = document.getElementById('loginEmail').value.trim();
+        var password = document.getElementById('loginPassword').value;
+        var { data, error } = await sb.auth.signInWithPassword({ email: email, password: password });
+        if (error) {
+          err.textContent = error.message;
+          return;
+        }
+        await showApp(data.session);
+      });
+
+      sb.auth.getSession().then(function (res) {
+        if (res.data && res.data.session) showApp(res.data.session);
+      });
+    })();
+  </script>
+</body>
+</html>
