@@ -1,21 +1,32 @@
 /* ===================================================
-   Timeout Restaurant — Service Worker  v1.0
+   Timeout Restaurant — Service Worker  v11
    Scope: /
    Strategy:
-     • Pages / navigations  →  Network-first (fresh deploy wins; cache only offline)
-     • Images               →  Stale-while-revalidate
-     • Other static assets  →  Cache-first
+     • Pages / navigations  →  Network-first, cached shell when the
+                               network is slower than 2.5 s (offline too)
+     • Images               →  Cache-first (images never change under a
+                               given file name) + background refresh
+     • Other static assets  →  Cache-first (main.js, redesign.*, fonts)
      • API / Paystack / FB  →  Network-only (never cache)
+   v11 changes:
+     • /index.html is served with a 307 redirect, so pre-caching it
+       failed silently and returning visitors waited for a full
+       network round-trip. The shell is now stored under '/' only.
+     • Images use cache-first: once a customer has seen a dish photo it
+       is served instantly from disk on the next visit, with a
+       background update that never blocks the render.
+     • The navigation fallback drops from 3.5 s to 2.5 s.
+     • Bigger primary caches for the menu photography.
 =================================================== */
 
-const CACHE_NAME    = 'timeout-v10'; /* v10: mobile layout fixes (trust row, floating pin) */
-const RUNTIME_CACHE = 'timeout-images-v10';
+const CACHE_NAME    = 'timeout-v11';
+const SHELL_CACHE   = 'timeout-shell-v11';
+const RUNTIME_CACHE = 'timeout-images-v11';
 const CACHE_PREFIX  = 'timeout';    /* only ever delete caches we own */
 
 /* ─── Core shell: cached on install ─── */
 const PRECACHE_ASSETS = [
   '/',
-  '/index.html',
   '/main.js',
   '/redesign.css',
   '/redesign.js',
@@ -23,11 +34,17 @@ const PRECACHE_ASSETS = [
   '/icon-192.png',
   '/icon-512.png',
   '/icon-180.png',
-  /* key menu images — add more as needed */
+  /* key menu images — the dishes that render before the fold */
+  '/images/logo.webp',
   '/images/jollof-chicken.webp',
   '/images/jollof-rice.webp',
   '/images/fried-rice.webp',
-  '/images/logo.png'
+  '/images/chinese-fried-rice.webp',
+  '/images/basmati-white-rice.webp',
+  '/images/coconut-basmati-rice.webp',
+  '/images/ogbono.webp',
+  '/images/egusi.webp',
+  '/images/okro.webp'
 ];
 
 /* ─── Never cache these origins / paths ─── */
@@ -37,9 +54,11 @@ const NETWORK_ONLY = [
   'firebaseio.com',
   'gstatic.com',
   'googletagmanager.com',
+  'google-analytics.com',
   'connect.facebook.net',
   'api.web3forms.com',
-  'emailjs.com'
+  'emailjs.com',
+  'fonts.googleapis.com/css'   /* css2 responses are tiny; let the browser cache them */
 ];
 
 function isNetworkOnly(url) {
@@ -50,15 +69,18 @@ function isImageRequest(url) {
   return /\.(webp|png|jpg|jpeg|gif|svg|ico)(\?.*)?$/.test(url);
 }
 
+function isFont(url) {
+  return /fonts\.gstatic\.com/.test(url);
+}
+
 /* ════════════ INSTALL ════════════ */
 self.addEventListener('install', event => {
   event.waitUntil(
-    caches.open(CACHE_NAME)
+    caches.open(SHELL_CACHE)
       .then(cache => Promise.all(
         PRECACHE_ASSETS.map(asset =>
           cache.add(asset).catch(err => {
-            /* One bad entry (e.g. a redirected /index.html) must not
-               abort the whole install. */
+            /* One bad entry must not abort the whole install. */
             console.warn('[sw] precache skipped:', asset, err && err.message);
           })
         )
@@ -69,7 +91,7 @@ self.addEventListener('install', event => {
 
 /* ════════════ ACTIVATE ════════════ */
 self.addEventListener('activate', event => {
-  const KEEP = new Set([CACHE_NAME, RUNTIME_CACHE]);
+  const KEEP = new Set([CACHE_NAME, SHELL_CACHE, RUNTIME_CACHE]);
   event.waitUntil(
     caches.keys()
       .then(keys => Promise.all(
@@ -99,62 +121,81 @@ self.addEventListener('fetch', event => {
     return;
   }
 
-  /* Images: stale-while-revalidate */
+  /* Images: cache-first with background refresh → instant repeat views */
   if (isImageRequest(url)) {
-    event.respondWith(staleWhileRevalidate(request, RUNTIME_CACHE));
+    event.respondWith(cacheFirst(request, RUNTIME_CACHE, true));
+    return;
+  }
+
+  /* Fonts: cache-first, refreshed in the background */
+  if (isFont(url)) {
+    event.respondWith(cacheFirst(request, RUNTIME_CACHE, true));
     return;
   }
 
   /* Everything else: cache-first, refreshed when it is fetched */
-  event.respondWith(cacheFirst(request));
+  event.respondWith(cacheFirst(request, CACHE_NAME, true));
 });
 
-/* ─── Network-first for navigations (max 3.5s, then cached shell) ─── */
+const SHELL_URLS = ['/', '/index.html'];
+
+/* ─── Network-first for navigations (max 2.5s, then cached shell) ─── */
 function networkFirst(request) {
   var timer;
   var cachedFallback = new Promise(function (resolve) {
     timer = setTimeout(function () {
-      caches.match(request).then(function (r) {
-        resolve(r || caches.match('/') || caches.match('/index.html') || null);
-      });
-    }, 3500);
+      shellMatch().then(function (r) { resolve(r || null); });
+    }, 2500);
   });
 
   var network = fetch(request).then(function (response) {
     clearTimeout(timer);
     if (response && response.ok && response.type === 'basic' && request.url.indexOf('admin') === -1) {
       var copy = response.clone();
-      caches.open(CACHE_NAME).then(function (c) { c.put(request, copy); });
+      caches.open(SHELL_CACHE).then(function (c) { c.put('/', copy); });
     }
     return response;
   }).catch(function () {
     clearTimeout(timer);
-    return caches.match(request).then(function (r) {
-      return r || caches.match('/') || caches.match('/index.html');
-    });
+    return shellMatch();
   });
 
-  return Promise.race([
-    network,
-    cachedFallback.then(function (r) { return r || network; })
-  ]);
+  return Promise.race([network, cachedFallback.then(function (r) { return r || network; })]);
 }
 
-/* ─── Cache-first for static assets ─── */
-function cacheFirst(request) {
-  return caches.match(request).then(function (cached) {
-    if (cached) return cached;
-    return fetch(request).then(function (response) {
-      if (response && response.ok && response.type === 'basic' && request.url.indexOf('admin') === -1) {
-        var copy = response.clone();
-        caches.open(CACHE_NAME).then(function (c) { c.put(request, copy); });
+function shellMatch() {
+  return caches.match('/').then(function (r) {
+    if (r) return r;
+    return caches.match('/index.html');
+  });
+}
+
+/* ─── Cache-first with optional background revalidation ─── */
+function cacheFirst(request, cacheName, revalidate) {
+  return caches.open(cacheName).then(function (cache) {
+    return cache.match(request).then(function (cached) {
+      if (cached) {
+        if (revalidate) {
+          fetch(request).then(function (response) {
+            if (response && response.ok && response.type === 'basic') {
+              cache.put(request, response.clone());
+            }
+          }).catch(function () {});
+        }
+        return cached;
       }
-      return response;
+      return fetch(request).then(function (response) {
+        if (response && response.ok && response.type === 'basic' && request.url.indexOf('admin') === -1) {
+          var copy = response.clone();
+          cache.put(request, copy);
+        }
+        return response;
+      });
     });
   });
 }
 
-/* ─── Stale-While-Revalidate helper ─── */
+/* ─── Stale-While-Revalidate helper (kept for future use) ─── */
 function staleWhileRevalidate(request, cacheName) {
   return caches.open(cacheName).then(cache => {
     return cache.match(request).then(cached => {
