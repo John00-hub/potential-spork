@@ -2118,9 +2118,21 @@ body.light-mode .faq-item p { color: #5c574a; }
     });
   })();
 </script> <!-- menu, cart and checkout engine (external so the HTML parses faster) -->
-<script src="app.js"></script>
+<script src="app.js?v=20261214"></script>
 <script>
-if ('serviceWorker' in navigator) { navigator.serviceWorker.register('/sw.js'); }
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('/sw.js?v=14', { updateViaCache: 'none' })
+    .then(function (reg) { try { reg.update(); } catch (e) {} })
+    .catch(function () {});
+  /* When a new worker takes control, reload once so this same visit
+     shows the new version (updates used to need a second visit). */
+  var _swReloaded = false;
+  navigator.serviceWorker.addEventListener('controllerchange', function () {
+    if (_swReloaded) return;
+    _swReloaded = true;
+    try { location.reload(); } catch (e) {}
+  });
+}
 
 let deferredPrompt;
 

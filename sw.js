@@ -1,5 +1,5 @@
 /* ===================================================
-   Timeout Restaurant — Service Worker  v13
+   Timeout Restaurant — Service Worker  v14
    Scope: /
    Strategy:
      • Pages / navigations  →  Network-first, cached shell when the
@@ -8,6 +8,19 @@
                                given file name) + background refresh
      • Other static assets  →  Cache-first (main.js, redesign.*, fonts)
      • API / Paystack / FB  →  Network-only (never cache)
+   v14 changes:
+     • app.js is now requested with a version query (app.js?v=YYYYMMDD).
+       Old workers served app.js cache-first, so returning visitors kept
+       running the previous release until a second reload — a new URL
+       can never be served from an old cache, so updates land on the
+       first visit. BUMP THE ?v= ON index.html WHENEVER app.js CHANGES.
+     • Service worker registers with updateViaCache:'none' and reloads
+       once on controllerchange, so a worker update applies on the
+       same visit instead of the next one.
+     • The worker itself is registered as /sw.js?v=N — a fresh script
+       URL bypasses both the browser HTTP cache and the CDN edge cache
+       (which holds /sw.js for up to an hour). BUMP THE ?v=N IN
+       index.html ALONG WITH THE CACHE NAMES ON EVERY RELEASE.
    v13 changes:
      • Customize panels, Extras strip and Clear Cart added to the menu
        (app.js + index.html) — bump so returning visitors pick them up.
@@ -22,15 +35,15 @@
      • Bigger primary caches for the menu photography.
 =================================================== */
 
-const CACHE_NAME    = 'timeout-v13';
-const SHELL_CACHE   = 'timeout-shell-v13';
-const RUNTIME_CACHE = 'timeout-images-v13';
+const CACHE_NAME    = 'timeout-v14';
+const SHELL_CACHE   = 'timeout-shell-v14';
+const RUNTIME_CACHE = 'timeout-images-v14';
 const CACHE_PREFIX  = 'timeout';    /* only ever delete caches we own */
 
 /* ─── Core shell: cached on install ─── */
 const PRECACHE_ASSETS = [
   '/',
-  '/app.js',
+  '/app.js?v=20261214',
   '/main.js',
   '/redesign.js',
   '/manifest.json',
