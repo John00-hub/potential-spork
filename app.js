@@ -331,11 +331,37 @@
   /* ─── CART STATE ─── */
   let cart = {};
 
+  /* ─── ITEM OPTIONS (Customize) ───
+     Dishes whose name carries a slash-choice ("Beef/Chicken/Goat") get an
+     inline option panel instead of a plain Add button. Every choice here is
+     PRICE-NEUTRAL: the menu charges one price for all fillings, so the
+     server-side pricing contract (price from menu_items by id) is untouched.
+     `base` is the clean cart/order label with the choice removed. */
+  const ITEM_OPTIONS = {
+    103: { base: 'Regular Shawarma',               ask: 'Choose your filling', choices: ['Beef', 'Chicken', 'Goat'], toggles: ['No Sausage', 'Extra Spicy'] },
+    104: { base: 'Jumbo Shawarma',                 ask: 'Choose your filling', choices: ['Beef', 'Chicken', 'Goat'], toggles: ['No Sausage', 'Extra Spicy'] },
+    100: { base: 'Burger without French Fries',    ask: 'Chicken or beef?',    choices: ['Chicken', 'Beef'] },
+    101: { base: 'Burger with Fries (Regular)',    ask: 'Chicken or beef?',    choices: ['Chicken', 'Beef'] },
+    102: { base: 'Burger with Fries (Large)',      ask: 'Chicken or beef?',    choices: ['Chicken', 'Beef'] },
+    73:  { base: 'Spaghetti Napolitano with Fish', ask: 'Choose your fish',    choices: ['Catfish', 'Croaker'] },
+    91:  { base: 'Akidi (Black Beans)',            ask: 'Served with',         choices: ['Yam', 'Plantain', 'Sweet Potato'] },
+  };
+
+  /* One-tap add-ons shown in the "Add something extra" strip (menu ids). */
+  const EXTRA_IDS = [105, 106, 52, 50, 51, 6];
+
   function cartTotal() {
     const itemsTotal = Object.values(cart).reduce((s, e) => s + e.item.price * e.qty, 0);
     return itemsTotal + takeawayPackFee();
   }
   function cartCount() { return Object.values(cart).reduce((s, e) => s + e.qty, 0); }
+  /* Total units of one dish across all its option variants
+     (plain key "103" plus composites like "103|Chicken|Extra Spicy"). */
+  function qtyInCart(id) {
+    let q = 0;
+    for (const k in cart) if (String(k).split('|')[0] === String(id)) q += cart[k].qty;
+    return q;
+  }
   function naira(n)    { return '₦' + Number(n).toLocaleString('en-NG'); }
   function esc(str)    { return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
   function hi(text, q) {
@@ -369,7 +395,8 @@
     const adminOff = !!(window.__availDisabled && window.__availDisabled[item.id]);
     const isOut    = !!item.out || !!paused || adminOff;
     const outLabel = paused ? ('Back at ' + paused.back) : (adminOff ? 'Out of stock' : 'Sold Out');
-    const inCart  = cart[item.id] ? cart[item.id].qty : 0;
+    const inCart  = qtyInCart(item.id);
+    const hasOpts = !!ITEM_OPTIONS[item.id];
     const eager   = idx < 4;
     /* Grid cards use a ~6 KB thumbnail; the full-size photo is only for
        the hero and the item itself. ?w= never resized anything. */
@@ -412,10 +439,12 @@
         </div>
         <div class="card-actions">
           <button class="add-cart-btn ${inCart > 0 ? 'added' : ''} ${isOut ? 'disabled' : ''}"
-            ${isOut ? 'disabled' : `onclick="addToCart(${item.id})"`}>
+            ${isOut ? 'disabled' : (hasOpts ? `onclick="toggleOptions(${item.id})"` : `onclick="addToCart(${item.id})"`)}>
             ${isOut
               ? `⏸ ${outLabel}`
-              : (inCart > 0 ? `✓ In Cart (${inCart})` : '+ Add to Cart')}
+              : (hasOpts
+                  ? (inCart > 0 ? `✓ In Cart (${inCart})` : 'Customize')
+                  : (inCart > 0 ? `✓ In Cart (${inCart})` : '+ Add to Cart'))}
           </button>
         </div>
       </div>
@@ -499,6 +528,15 @@
 
     label.textContent   = CAT_LABELS[activeCat] || 'All Items';
     countEl.textContent = list.length + (list.length === 1 ? ' dish' : ' dishes');
+
+    /* Extras strip: visible on the full menu only (not while searching or
+       inside a single category), always priced from the live `items`. */
+    const strip = document.getElementById('extrasStrip');
+    if (strip) {
+      const showStrip = !query && activeCat === 'all';
+      strip.style.display = showStrip ? '' : 'none';
+      if (showStrip) renderExtras();
+    }
     if (query) { bar.classList.add('visible'); termEl.textContent = '"' + query + '"'; }
     else bar.classList.remove('visible');
 
@@ -574,12 +612,17 @@
     if (!card) return;
     const item = items.find(i => i.id === id);
     if (!item) return;
-    const qty = cart[id] ? cart[id].qty : 0;
+    const qty = qtyInCart(id);
     const btn = card.querySelector('.add-cart-btn');
     if (!btn) return;
     if (btn.disabled && btn.classList.contains('disabled')) return; /* sold out: leave as-is */
     btn.classList.toggle('added', qty > 0);
-    btn.textContent = qty > 0 ? '\u2713 In Cart (' + qty + ')' : '+ Add to Cart';
+    if (ITEM_OPTIONS[id]) {
+      const open = !!card.querySelector('.opt-panel');
+      btn.textContent = open ? '\u2715 Close' : (qty > 0 ? '\u2713 In Cart (' + qty + ')' : 'Customize');
+    } else {
+      btn.textContent = qty > 0 ? '\u2713 In Cart (' + qty + ')' : '+ Add to Cart';
+    }
     const priceEl = card.querySelector('.card-price');
     if (priceEl) priceEl.textContent = naira(item.price);
   }
@@ -641,25 +684,29 @@
 
     totalEl.textContent = naira(total);
 checkBtn.disabled   = count === 0 || !isWithinOrderingHours();
+    const clearBtnEl = document.getElementById('clearCartBtn');
+    if (clearBtnEl) clearBtnEl.style.display = count === 0 ? 'none' : '';
+    if (typeof renderExtras === 'function') renderExtras();
     if (count === 0) {
       itemsEl.innerHTML = `<div class="cart-empty"><span class="cart-empty-icon">🛒</span>Your cart is empty.<br/>Add items from the menu!</div>`;
       return;
     }
 
-    itemsEl.innerHTML = Object.values(cart).map(({ item, qty }) => {
+    itemsEl.innerHTML = Object.entries(cart).map(([key, { item, qty, label }]) => {
       const cartPriceHTML = `<span>${naira(item.price * qty)}</span>`;
+      const safeKey = String(key).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
 
       return `
       <div class="cart-item">
-        <img class="cart-item-img" src="${imgUrl(item.img, false)}" alt="${item.name}" loading="lazy" decoding="async" referrerpolicy="no-referrer"/>
+        <img class="cart-item-img" src="${imgUrl(item.img, false)}" alt="${label || item.name}" loading="lazy" decoding="async" referrerpolicy="no-referrer"/>
         <div class="cart-item-info">
-          <div class="cart-item-name">${item.name}</div>
+          <div class="cart-item-name">${label || item.name}</div>
           <div class="cart-item-price">${cartPriceHTML}</div>
         </div>
         <div class="cart-qty">
-          <button class="qty-btn ${qty === 1 ? 'remove' : ''}" onclick="changeQty(${item.id}, -1)">${qty === 1 ? '🗑' : '−'}</button>
+          <button class="qty-btn ${qty === 1 ? 'remove' : ''}" onclick="changeQty('${safeKey}', -1)">${qty === 1 ? '🗑' : '−'}</button>
           <span class="qty-num">${qty}</span>
-          <button class="qty-btn" onclick="changeQty(${item.id}, 1)">+</button>
+          <button class="qty-btn" onclick="changeQty('${safeKey}', 1)">+</button>
         </div>
       </div>`;
     }).join('');
@@ -670,7 +717,134 @@ checkBtn.disabled   = count === 0 || !isWithinOrderingHours();
     cart[id].qty += delta;
     if (cart[id].qty <= 0) delete cart[id];
     updateCartUI();
+    patchCard(parseInt(String(id).split('|')[0], 10));
+  }
+
+  /* ─── CUSTOMIZE PANELS ───
+     A dish with ITEM_OPTIONS gets an inline panel (no modal): pick the
+     variant (radio) and any free toggles (checkboxes), then Add to Cart.
+     Each variant/toggle combination becomes its own cart line, keyed
+     "id|choice|toggle,toggle", so the kitchen sees exactly what to cook.
+     Options are price-neutral → server pricing by id stays correct. */
+  function toggleOptions(id) {
+    const card = cardIndex[id];
+    if (!card) return;
+    const existing = card.querySelector('.opt-panel');
+    document.querySelectorAll('.opt-panel').forEach(function (p) { p.remove(); });
+    Object.keys(cardIndex).forEach(function (k) {
+      const c = cardIndex[k];
+      if (c && c !== card) {
+        const b = c.querySelector('.add-cart-btn');
+        if (b && !b.disabled) {
+          const q = qtyInCart(Number(k));
+          b.textContent = q > 0 ? '\u2713 In Cart (' + q + ')' : (ITEM_OPTIONS[Number(k)] ? 'Customize' : '+ Add to Cart');
+        }
+      }
+    });
+    if (existing) { patchCard(id); return; }   /* second tap = close */
+
+    const item = items.find(function (i) { return i.id === id; });
+    const o = ITEM_OPTIONS[id];
+    if (!item || !o) return;
+    const out = isItemOut(item);
+    const panel = document.createElement('div');
+    panel.className = 'opt-panel';
+    panel.innerHTML =
+      '<div class="opt-ask">' + o.ask + '</div>' +
+      '<div class="opt-choices">' + o.choices.map(function (c, i) {
+        return '<label class="opt-choice"><input type="radio" name="opt-' + id + '" value="' + c + '"' + (i === 0 ? ' checked' : '') + '><span>' + c + '</span></label>';
+      }).join('') + '</div>' +
+      (o.toggles && o.toggles.length
+        ? '<div class="opt-toggles">' + o.toggles.map(function (t) {
+            return '<label class="opt-toggle"><input type="checkbox" value="' + t + '"><span>' + t + '</span></label>';
+          }).join('') + '</div>'
+        : '') +
+      '<button class="opt-add-btn"' + (out ? ' disabled' : ' onclick="addOptionToCart(' + id + ')"') + '>' +
+        (out ? 'Sold Out' : '+ Add to Cart') + '</button>';
+    const body = card.querySelector('.card-body');
+    (body || card).appendChild(panel);
     patchCard(id);
+  }
+
+  function addOptionToCart(id) {
+    const item = items.find(function (i) { return i.id === id; });
+    const o = ITEM_OPTIONS[id];
+    if (!item || !o) return;
+    if (isItemOut(item)) return;
+    const card = cardIndex[id];
+    const panel = card && card.querySelector('.opt-panel');
+    let choice = o.choices[0];
+    const toggles = [];
+    if (panel) {
+      const sel = panel.querySelector('input[type="radio"]:checked');
+      if (sel) choice = sel.value;
+      panel.querySelectorAll('input[type="checkbox"]:checked').forEach(function (cb) { toggles.push(cb.value); });
+    }
+    const key   = id + '|' + choice + (toggles.length ? '|' + toggles.join(',') : '');
+    const label = o.base + ' \u2014 ' + choice + (toggles.length ? ' (' + toggles.join(', ') + ')' : '');
+    if (cart[key]) cart[key].qty++;
+    else cart[key] = { item: item, qty: 1, key: key, label: label };
+    updateCartUI();
+    if (panel) panel.remove();
+    patchCard(id);
+    const fab = document.getElementById('cartFab');
+    if (fab) { fab.style.transform = 'scale(1.15)'; setTimeout(function () { fab.style.transform = ''; }, 200); }
+    try {
+      if (window.gtag) gtag('event', 'add_to_cart', { currency: 'NGN', value: item.price, items: [{ item_id: id, item_name: label, price: item.price }] });
+      if (window.fbq) fbq('AddToCart', { content_name: label, currency: 'NGN', value: item.price });
+    } catch (e) {}
+  }
+
+  /* ─── EXTRAS STRIP ───
+     One-tap add-ons (Extra Sausage, Extra Patty, proteins, plantain) shown
+     above the full menu. Priced live from `items`, so admin price edits and
+     sold-out states flow through automatically. */
+  function renderExtras() {
+    const strip = document.getElementById('extrasStrip');
+    if (!strip || strip.style.display === 'none') return;
+    const picks = EXTRA_IDS.map(function (id) { return items.find(function (i) { return i.id === id; }); }).filter(Boolean);
+    if (!picks.length) { strip.style.display = 'none'; return; }
+    /* Build the strip once; afterwards only patch names/prices/buttons in
+       place so a horizontal scroll position and tap targets stay stable
+       while the cart changes. */
+    if (strip.dataset.built !== '1') {
+      strip.innerHTML =
+        '<div class="extras-head"><span class="extras-eyebrow">Add something extra</span><span class="extras-sub">One tap to add</span></div>' +
+        '<div class="extras-row">' + picks.map(function (item) {
+          return '<div class="extra-card" data-extra-id="' + item.id + '">' +
+            '<div class="extra-info"><div class="extra-name"></div><div class="extra-price"></div></div>' +
+            '<button class="extra-add-btn" type="button" aria-label=""></button>' +
+          '</div>';
+        }).join('') + '</div>';
+      strip.dataset.built = '1';
+    }
+    picks.forEach(function (item) {
+      const card = strip.querySelector('[data-extra-id="' + item.id + '"]');
+      if (!card) return;
+      const out = isItemOut(item);
+      const q = qtyInCart(item.id);
+      const nameEl = card.querySelector('.extra-name');
+      const priceEl = card.querySelector('.extra-price');
+      const btn = card.querySelector('.extra-add-btn');
+      if (nameEl.textContent !== item.name) nameEl.textContent = item.name;
+      priceEl.textContent = naira(item.price);
+      card.classList.toggle('is-out', out);
+      btn.disabled = out;
+      btn.classList.toggle('added', q > 0);
+      btn.textContent = out ? '⏸' : (q > 0 ? '\u2713 ' + q : '+');
+      btn.setAttribute('aria-label', out ? item.name + ' sold out' : 'Add ' + item.name);
+      btn.onclick = out ? null : function () { addToCart(item.id); };
+    });
+  }
+
+  /* ─── CLEAR CART ─── */
+  function clearCart() {
+    if (!Object.keys(cart).length) return;
+    if (!confirm('Are you sure you want to clear your cart?')) return;
+    cart = {};
+    document.querySelectorAll('.opt-panel').forEach(function (p) { p.remove(); });
+    updateCartUI();
+    Object.keys(cardIndex).forEach(function (k) { patchCard(Number(k)); });
   }
 
   /* ─── CART DRAWER ─── */
@@ -736,8 +910,8 @@ document.getElementById('cartOverlay').addEventListener('click', closeCart);
 
     const total      = cartTotal();
     const packFee    = takeawayPackFee();
-    const orderItems = Object.values(cart).map(({ item, qty }) =>
-      item.name + ' x' + qty + ' = ' + naira(item.price * qty)
+    const orderItems = Object.values(cart).map(({ item, qty, label }) =>
+      (label || item.name) + ' x' + qty + ' = ' + naira(item.price * qty)
     ).join('\n') + (packFee > 0 ? '\n📦 Takeaway Pack = ' + naira(packFee) : '');
 
     const payBtn = document.getElementById('modalPay');
@@ -800,7 +974,7 @@ callback: function(response) {
         var packFee    = _saved.packFee    || (typeof packFee !== 'undefined' ? packFee : 0)        || 0;
 
         var cartItemsArr = Object.values(cart).map(function(e) {
-          return { name: e.item.name, note: null, qty: e.qty, unitPrice: e.item.price };
+          return { name: e.label || e.item.name, note: null, qty: e.qty, unitPrice: e.item.price };
         });
 
         sessionStorage.setItem('timeoutOrder', JSON.stringify({
@@ -826,7 +1000,7 @@ callback: function(response) {
     total:     total,
     customer: { name: name, email: email, phone: phone, address: address },
     items:    Object.values(cart).map(function(e) {
-      return { item: { name: e.item.name, cat: e.item.cat }, qty: e.qty, unitPrice: e.item.price };
+      return { item: { name: e.label || e.item.name, cat: e.item.cat }, qty: e.qty, unitPrice: e.item.price };
     })
   };
   existing.push(newOrder);
