@@ -1,5 +1,5 @@
 /* ===================================================
-   Timeout Restaurant — Service Worker  v15
+   Timeout Restaurant — Service Worker  v16
    Scope: /
    Strategy:
      • Pages / navigations  →  Network-first, cached shell when the
@@ -8,6 +8,8 @@
                                given file name) + background refresh
      • Other static assets  →  Cache-first (main.js, redesign.*, fonts)
      • API / Paystack / FB  →  Network-only (never cache)
+   v16 changes:
+     • Shawarma options: Goat removed, Garlic added (app.js).
    v15 changes (2G pass):
      • Precache shrinks from ~465 KB to ~90 KB. Install used to download
        ten full-size dish photos; it now caches only the shell: page, app.js,
@@ -42,15 +44,15 @@
      • Bigger primary caches for the menu photography.
 =================================================== */
 
-const CACHE_NAME    = 'timeout-v15';
-const SHELL_CACHE   = 'timeout-shell-v15';
-const RUNTIME_CACHE = 'timeout-images-v15';
+const CACHE_NAME    = 'timeout-v16';
+const SHELL_CACHE   = 'timeout-shell-v16';
+const RUNTIME_CACHE = 'timeout-images-v16';
 const CACHE_PREFIX  = 'timeout';    /* only ever delete caches we own */
 
 /* ─── Core shell: cached on install ─── */
 const PRECACHE_ASSETS = [
   '/',
-  '/app.js?v=20261215',
+  '/app.js?v=20261216',
   '/redesign.js',
   '/manifest.json',
   '/icon-192.png',
