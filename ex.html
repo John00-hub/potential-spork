@@ -14,7 +14,8 @@
   <link rel="preconnect" href="https://www.gstatic.com">
 
   <!-- Fonts: display=swap prevents render-blocking FOIT -->
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" /></noscript>
 
   <!-- Paystack: defer so it never blocks parsing; we call it lazily on checkout -->
   <script src="https://js.paystack.co/v1/inline.js" defer></script>

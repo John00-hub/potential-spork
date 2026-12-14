@@ -9,10 +9,9 @@
 <meta name="twitter:image:alt" content="Smoky jollof rice and chicken at Time Out Restaurant, Garki 2 Abuja" /> <meta name="keywords" content="restaurant Garki Abuja, best jollof Abuja, Nigerian food Abuja, shawarma Abuja, pepper soup Abuja, food delivery Garki, restaurant near me Abuja" /> <link rel="canonical" href="https://timeout.com.ng/" /> <link rel="preload" as="image" href="images/jollof-chicken.webp" fetchpriority="high" />
 <link rel="preload" as="image" href="images/logo.webp" fetchpriority="high" />
 <link rel="preload" as="image" href="images/jollof-rice.webp" fetchpriority="high" />
-<link rel="preload" as="image" href="images/fried-rice.webp" fetchpriority="high" /> <!-- Preconnect: critical origins --> <link rel="preconnect" href="https://fonts.googleapis.com"> <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin> <link rel="preconnect" href="https://images.unsplash.com"> <link rel="preconnect" href="https://js.paystack.co"> <link rel="preconnect" href="https://www.gstatic.com"> <!-- Fonts: display=swap prevents render-blocking FOIT --> <link rel="preconnect" href="https://connect.facebook.net">
+<link rel="preload" as="image" href="images/fried-rice.webp" fetchpriority="high" /> <!-- Preconnect: critical origins --> <link rel="preconnect" href="https://images.unsplash.com"> <link rel="preconnect" href="https://js.paystack.co"> <link rel="preconnect" href="https://www.gstatic.com"> <!-- Fonts: display=swap prevents render-blocking FOIT --> <link rel="preconnect" href="https://connect.facebook.net">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-<noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet"></noscript> <!-- Paystack: loaded on demand at checkout (see payBtn handler) — no longer on first paint --> <!-- EmailJS removed: the library was loaded on every visit but never called --> <!-- ═══════════════════════════════════════════════════════
+<noscript></noscript> <!-- Paystack: loaded on demand at checkout (see payBtn handler) — no longer on first paint --> <!-- EmailJS removed: the library was loaded on every visit but never called --> <!-- ═══════════════════════════════════════════════════════
        FIREBASE — real-time price sync + site pause/resume
        Prices & pause state set in admin.html apply instantly
        to every customer without a page refresh.
@@ -917,7 +916,576 @@ src="https://www.facebook.com/tr?id=975805464852992&ev=PageView&noscript=1"
   function gtag(){dataLayer.push(arguments);}
   gtag('config', 'AW-18076585067');
 </script>
-<link rel="manifest" href="/manifest.json"> <!-- 2026 Redesign layer (hero, visit section, floating directions icon) --> <link rel="stylesheet" href="redesign.css"> <script type="application/ld+json">
+<link rel="manifest" href="/manifest.json"> <style id="redesign-layer">
+/* redesign.css, inlined so the first paint is fully styled */
+/* ═══════════════════════════════════════════════════════════════
+   TIME OUT RESTAURANT — 2026 REDESIGN LAYER
+   Loaded AFTER the built-in styles so it restyles the site
+   without touching the menu / cart / checkout logic.
+   Brand: deep charcoal + gold (hero) · warm cream + forest
+   green (visit section) — inspired by the owner's mockups:
+   "Good food. Great moments." / "Your table. Your time."
+   ═══════════════════════════════════════════════════════════════ */
+
+:root {
+  --rd-gold: #c9a84c;
+  --rd-gold-bright: #e9c96e;
+  --rd-gold-deep: #a67c1b;
+  --rd-cream: #f7f1e5;
+  --rd-cream-soft: #efe6d4;
+  --rd-green: #173e2c;
+  --rd-green-bright: #1f5440;
+  --rd-ink: #17150f;
+  --rd-ink-soft: #5c574a;
+  --rd-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ── Page backdrop: use real house food photography ──
+   (replaces a missing images/ola.webp + unrelated stock burger) */
+body.page-home:not(.light-mode)::before {
+  background-image:
+    linear-gradient(rgba(4, 4, 3, 0.74), rgba(4, 4, 3, 0.9)),
+    url('./images/jollof-chicken.webp') !important;
+}
+
+/* ═══════════════ HERO — "Good food. Great moments." ═══════════════ */
+body.page-home .hero {
+  padding: clamp(44px, 7vw, 84px) 24px clamp(40px, 5vw, 64px);
+  text-align: left;
+}
+body.page-home .hero .hero-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  align-items: center;
+  gap: clamp(28px, 4.5vw, 64px);
+}
+body.page-home .hero-copy { min-width: 0; }
+
+body.page-home .hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3.2px;
+  text-transform: uppercase;
+  color: var(--rd-gold-bright);
+  margin-bottom: 18px;
+}
+body.page-home .hero-eyebrow::before {
+  content: '';
+  width: 34px; height: 1.5px;
+  background: linear-gradient(90deg, transparent, var(--rd-gold));
+}
+
+body.page-home .hero h1 {
+  font-size: clamp(3rem, 8.5vw, 5.6rem);
+  line-height: 0.98;
+  letter-spacing: -0.5px;
+}
+body.page-home .hero h1 em {
+  background: linear-gradient(120deg, #f3dc9a 0%, var(--rd-gold-bright) 35%, var(--rd-gold) 70%, #8a6414 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: rdShimmer 5s linear infinite;
+}
+@keyframes rdShimmer { to { background-position: 200% center; } }
+
+body.page-home .hero-sub {
+  margin: 20px 0 0;
+  max-width: 480px;
+  font-size: clamp(15px, 2vw, 17.5px);
+  line-height: 1.7;
+}
+
+/* CTA row */
+body.page-home .hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 30px;
+}
+body.page-home .hero-actions .whatsapp-hero-btn { margin: 0; animation: none; }
+body.page-home .hero-actions .hero-cta { margin: 0; }
+
+/* Get Directions — hero button (map-pin icon) */
+.btn-directions {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 26px;
+  border-radius: 100px;
+  border: 1.5px solid rgba(233, 201, 110, 0.55);
+  background: rgba(9, 9, 7, 0.55);
+  backdrop-filter: blur(10px);
+  color: #f5ecd7;
+  font-family: 'Outfit', 'Jost', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.25s var(--rd-ease), box-shadow 0.25s var(--rd-ease), background 0.25s;
+  -webkit-tap-highlight-color: transparent;
+}
+.btn-directions svg { width: 19px; height: 19px; color: var(--rd-gold-bright); flex-shrink: 0; }
+.btn-directions:hover {
+  transform: translateY(-3px);
+  background: rgba(23, 62, 44, 0.92);
+  box-shadow: 0 12px 34px rgba(23, 62, 44, 0.55), 0 0 0 1px rgba(233, 201, 110, 0.25);
+}
+.btn-directions:active { transform: scale(0.97); }
+.btn-directions:focus-visible { outline: 2.5px solid var(--rd-gold-bright); outline-offset: 3px; }
+
+/* trust row under CTAs */
+body.page-home .hero-trust {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 22px;
+  margin-top: 28px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(201, 168, 76, 0.18);
+}
+body.page-home .hero-trust .trust-main {
+  display: flex; align-items: center; gap: 10px;
+  font-weight: 700; font-size: 15px; color: #ede8de;
+}
+body.page-home .hero-trust .trust-star {
+  width: 40px; height: 40px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(201, 168, 76, 0.14);
+  border: 1px solid rgba(201, 168, 76, 0.35);
+  color: var(--rd-gold-bright); font-size: 18px; line-height: 1;
+}
+body.page-home .hero-trust small { display: block; font-weight: 400; font-size: 12px; color: #a79f8b; margin-top: 2px; }
+body.page-home .hero-trust .trust-sep { width: 1px; align-self: stretch; background: rgba(255,255,255,0.14); }
+.open-chip {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 13px; font-weight: 600; color: #d8f3dc;
+  background: rgba(37, 122, 74, 0.22);
+  border: 1px solid rgba(84, 199, 130, 0.4);
+  padding: 8px 14px; border-radius: 100px;
+}
+.open-chip .open-dot { width: 8px; height: 8px; border-radius: 50%; background: #51cf66; box-shadow: 0 0 10px #51cf66; animation: pulse 2s ease infinite; }
+.open-chip.is-closed { color: #ffe3e3; background: rgba(150, 40, 40, 0.2); border-color: rgba(255, 135, 135, 0.4); }
+.open-chip.is-closed .open-dot { background: #ff8787; box-shadow: 0 0 10px #ff8787; }
+
+/* hero food visual */
+body.page-home .hero-visual { position: relative; min-width: 0; }
+body.page-home .hero-visual-frame {
+  position: relative;
+  border-radius: 30px;
+  overflow: hidden;
+  border: 1px solid rgba(201, 168, 76, 0.32);
+  box-shadow: 0 34px 80px rgba(0,0,0,0.6), 0 0 70px rgba(201,168,76,0.10);
+  transform: rotate(1.2deg);
+  transition: transform 0.6s var(--rd-ease);
+}
+body.page-home .hero-visual-frame:hover { transform: rotate(0deg) scale(1.015); }
+body.page-home .hero-visual-frame img {
+  width: 100%; height: clamp(320px, 44vw, 520px);
+  object-fit: cover; display: block;
+  filter: saturate(1.12) brightness(0.96);
+}
+body.page-home .hero-visual-frame::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(5,5,4,0.72) 0%, transparent 42%);
+  pointer-events: none;
+}
+body.page-home .hero-visual-caption {
+  position: absolute; left: 22px; bottom: 18px; z-index: 2; color: #fff;
+}
+body.page-home .hero-visual-caption strong {
+  display: block; font-size: 15px; letter-spacing: 4px; text-transform: uppercase;
+}
+body.page-home .hero-visual-caption span { font-size: 13px; color: var(--rd-gold-bright); letter-spacing: 0.6px; }
+
+body.page-home .hero-float-card {
+  position: absolute; z-index: 3;
+  display: flex; align-items: center; gap: 10px;
+  background: rgba(12, 12, 9, 0.88);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(201, 168, 76, 0.35);
+  border-radius: 16px;
+  padding: 11px 16px;
+  box-shadow: 0 16px 40px rgba(0,0,0,0.5);
+  color: #ede8de; font-size: 13px; font-weight: 600; line-height: 1.35;
+}
+body.page-home .hero-float-card small { display: block; font-weight: 400; color: #a79f8b; font-size: 11.5px; }
+body.page-home .hero-float-card .float-ico { font-size: 20px; line-height: 1; }
+body.page-home .hero-float--rating { top: 18px; left: -18px; animation: rdFloat 4.5s ease-in-out infinite; }
+body.page-home .hero-float--delivery { bottom: 52px; right: -14px; animation: rdFloat 5.2s ease-in-out infinite reverse; }
+@keyframes rdFloat { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+
+body.page-home .hero .search-wrap { max-width: 1180px; margin: 38px auto 0; text-align: left; }
+body.page-home .hero .search-inner { max-width: 560px; }
+
+@media (max-width: 880px) {
+  body.page-home .hero { text-align: center; }
+  body.page-home .hero .hero-inner { grid-template-columns: 1fr; }
+  body.page-home .hero-eyebrow::before { display: none; }
+  body.page-home .hero-sub { margin-inline: auto; }
+  body.page-home .hero-actions { justify-content: center; }
+  /* trust row: stack it cleanly — the 1px dividers used to be left
+     orphaned at the end of wrapped rows, which looked broken */
+  body.page-home .hero-trust {
+    flex-direction: column; align-items: center; justify-content: center;
+    gap: 12px; text-align: center;
+  }
+  body.page-home .hero-trust .trust-sep { display: none; }
+  body.page-home .hero-trust .trust-main { justify-content: center; }
+  body.page-home .hero .search-inner { margin-inline: auto; }
+  body.page-home .hero-visual { max-width: 520px; margin: 6px auto 0; width: 100%; }
+  body.page-home .hero-float--rating { left: 10px; }
+  body.page-home .hero-float--delivery { right: 10px; }
+}
+
+/* ═══════════════ GOLD TICKER ═══════════════ */
+/* overflow guard — nothing may push the page wider than the phone screen */
+html, body { overflow-x: clip; }
+
+.rd-ticker {
+  overflow: hidden;
+  background: linear-gradient(90deg, #8a6414, var(--rd-gold) 30%, var(--rd-gold-bright) 50%, var(--rd-gold) 70%, #8a6414);
+  color: #161204;
+  padding: 11px 0;
+  border-block: 1px solid rgba(0,0,0,0.25);
+  position: relative; z-index: 2;
+}
+.rd-ticker-track {
+  display: flex; gap: 0; width: max-content;
+  animation: rdTicker 30s linear infinite;
+  font-weight: 800; font-size: 13.5px; letter-spacing: 2.6px; text-transform: uppercase;
+  white-space: nowrap;
+}
+.rd-ticker-track span { padding: 0 14px; }
+.rd-ticker:hover .rd-ticker-track { animation-play-state: paused; }
+@keyframes rdTicker { to { transform: translateX(-50%); } }
+
+/* ═══════════════ VISIT — "Your table. Your time." ═══════════════ */
+.visit-section {
+  background: linear-gradient(180deg, var(--rd-cream) 0%, #fdfaf3 55%, var(--rd-cream) 100%);
+  color: var(--rd-ink);
+  padding: clamp(56px, 8vw, 96px) 24px;
+  position: relative; z-index: 2;
+}
+.visit-inner {
+  max-width: 1180px; margin: 0 auto;
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: clamp(32px, 5vw, 72px); align-items: center;
+}
+.visit-eyebrow {
+  font-size: 11px; font-weight: 800; letter-spacing: 3.2px; text-transform: uppercase;
+  color: var(--rd-gold-deep); margin-bottom: 14px;
+  display: inline-flex; align-items: center; gap: 12px;
+}
+.visit-eyebrow::before { content: ''; width: 34px; height: 1.5px; background: var(--rd-gold-deep); }
+.visit-title {
+  font-family: 'Cormorant Garamond', 'Playfair Display', serif;
+  font-size: clamp(2.6rem, 6vw, 4.2rem);
+  font-weight: 600; line-height: 1.02; color: var(--rd-ink);
+}
+.visit-title em { font-style: italic; color: var(--rd-gold-deep); }
+.visit-lead { margin-top: 18px; font-size: 16.5px; line-height: 1.75; color: var(--rd-ink-soft); max-width: 460px; }
+
+.visit-info { margin-top: 34px; display: grid; gap: 22px; }
+.visit-row { display: flex; gap: 16px; align-items: flex-start; }
+.visit-row-ico {
+  width: 46px; height: 46px; flex-shrink: 0; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: #fffdf7; border: 1px solid rgba(166, 124, 27, 0.35);
+  color: var(--rd-gold-deep);
+  box-shadow: 0 6px 18px rgba(60, 45, 10, 0.08);
+}
+.visit-row-ico svg { width: 21px; height: 21px; }
+.visit-row strong { display: block; font-size: 16.5px; font-weight: 700; color: var(--rd-ink); }
+.visit-row span { font-size: 14px; color: var(--rd-ink-soft); }
+.visit-row a { color: inherit; text-decoration: none; }
+.visit-row a:hover { color: var(--rd-gold-deep); }
+.visit-open {
+  display: inline-flex; align-items: center; gap: 7px;
+  margin-top: 6px; font-size: 12.5px; font-weight: 700;
+  color: #1e6b44; background: rgba(37,122,74,0.1);
+  border: 1px solid rgba(37,122,74,0.3);
+  padding: 4px 11px; border-radius: 100px;
+}
+.visit-open .open-dot { width: 7px; height: 7px; border-radius: 50%; background: #2f9e5f; animation: pulse 2s ease infinite; }
+.visit-open.is-closed { color: #a12626; background: rgba(180,40,40,0.08); border-color: rgba(180,40,40,0.3); }
+.visit-open.is-closed .open-dot { background: #c0392b; }
+
+.visit-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
+.btn-visit-directions {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: var(--rd-green); color: #fff;
+  padding: 16px 30px; border-radius: 14px;
+  font-size: 15.5px; font-weight: 700; text-decoration: none;
+  box-shadow: 0 14px 32px rgba(23, 62, 44, 0.32);
+  transition: transform 0.25s var(--rd-ease), background 0.25s, box-shadow 0.25s;
+  -webkit-tap-highlight-color: transparent;
+}
+.btn-visit-directions svg { width: 19px; height: 19px; }
+.btn-visit-directions:hover { background: var(--rd-green-bright); transform: translateY(-3px); box-shadow: 0 18px 40px rgba(23,62,44,0.4); }
+.btn-visit-call {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: #fdf6e3; color: var(--rd-ink);
+  border: 1.5px solid rgba(166, 124, 27, 0.45);
+  padding: 16px 30px; border-radius: 14px;
+  font-size: 15.5px; font-weight: 700; text-decoration: none;
+  transition: transform 0.25s var(--rd-ease), box-shadow 0.25s;
+  -webkit-tap-highlight-color: transparent;
+}
+.btn-visit-call svg { width: 18px; height: 18px; color: var(--rd-gold-deep); }
+.btn-visit-call:hover { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(60,45,10,0.14); }
+.btn-visit-directions:focus-visible, .btn-visit-call:focus-visible { outline: 2.5px solid var(--rd-gold-deep); outline-offset: 3px; }
+
+/* map card */
+.visit-map { position: relative; }
+.visit-map-frame {
+  border-radius: 26px; overflow: hidden;
+  border: 1px solid rgba(166, 124, 27, 0.3);
+  box-shadow: 0 30px 70px rgba(40, 30, 5, 0.22);
+  background: #e7dfcd;
+}
+.visit-map-frame iframe { width: 100%; height: clamp(340px, 42vw, 480px); border: 0; display: block; }
+.visit-map-badge {
+  position: absolute; left: 18px; bottom: 18px; z-index: 2;
+  background: rgba(10, 10, 8, 0.88); backdrop-filter: blur(10px);
+  color: #fff; border: 1px solid rgba(233,201,110,0.4);
+  border-radius: 14px; padding: 12px 18px;
+}
+.visit-map-badge strong { display: block; letter-spacing: 3.5px; font-size: 14px; text-transform: uppercase; }
+.visit-map-badge span { font-size: 12.5px; color: var(--rd-gold-bright); }
+@media (max-width: 860px) { .visit-inner { grid-template-columns: 1fr; } }
+
+/* ═══════════════ FLOATING "FIND US" DIRECTIONS ICON ═══════════════
+   Always on screen, bottom-left (cart lives bottom-right).
+   One tap → Google Maps turn-by-turn directions to the restaurant. */
+.findus-fab {
+  position: fixed; left: 20px; bottom: 28px; z-index: 890;
+  display: flex; align-items: center; gap: 11px;
+  background: linear-gradient(135deg, var(--rd-green-bright), var(--rd-green));
+  color: #fff; text-decoration: none;
+  border: 1px solid rgba(233, 201, 110, 0.5);
+  border-radius: 100px;
+  padding: 9px 20px 9px 9px;
+  font-family: 'Outfit', 'Jost', sans-serif;
+  box-shadow: 0 14px 38px rgba(10, 35, 22, 0.55), 0 4px 14px rgba(0,0,0,0.4);
+  transition: transform 0.3s var(--rd-ease), opacity 0.35s, box-shadow 0.3s;
+  -webkit-tap-highlight-color: transparent;
+  animation: findusIn 0.7s var(--rd-ease) 0.9s both;
+}
+@keyframes findusIn { from { opacity: 0; transform: translateY(24px) scale(0.9); } to { opacity: 1; transform: translateY(0) scale(1); } }
+.findus-fab:hover { transform: translateY(-3px) scale(1.03); box-shadow: 0 18px 46px rgba(10,35,22,0.65), 0 0 0 4px rgba(201,168,76,0.18); }
+.findus-fab:active { transform: scale(0.96); }
+.findus-fab:focus-visible { outline: 2.5px solid var(--rd-gold-bright); outline-offset: 3px; }
+
+.findus-pin {
+  position: relative; flex-shrink: 0;
+  width: 42px; height: 42px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(135deg, var(--rd-gold-bright), var(--rd-gold-deep));
+  color: #171204;
+}
+.findus-pin svg { width: 22px; height: 22px; animation: pinBounce 2.4s ease-in-out infinite; }
+@keyframes pinBounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-3.5px); } }
+.findus-pin::after {
+  content: ''; position: absolute; inset: -5px; border-radius: 50%;
+  border: 2px solid rgba(233, 201, 110, 0.65);
+  animation: pinPulse 2.4s ease-out infinite;
+  pointer-events: none;
+}
+@keyframes pinPulse { 0% { transform: scale(0.75); opacity: 1; } 70%,100% { transform: scale(1.25); opacity: 0; } }
+
+.findus-text { line-height: 1.15; text-align: left; }
+.findus-text strong { display: block; font-size: 15px; font-weight: 800; letter-spacing: 0.2px; }
+.findus-text span { display: block; font-size: 11px; font-weight: 500; color: #cfe6d8; letter-spacing: 0.4px; }
+
+/* first-visit hint bubble */
+.findus-hint {
+  position: absolute; left: 6px; bottom: calc(100% + 12px);
+  background: #fffdf7; color: var(--rd-ink);
+  font-size: 12.5px; font-weight: 700; line-height: 1.35;
+  padding: 9px 13px; border-radius: 12px; width: max-content; max-width: 210px;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.35);
+  opacity: 0; transform: translateY(6px); pointer-events: none;
+  transition: opacity 0.4s, transform 0.4s var(--rd-ease);
+}
+.findus-hint::after {
+  content: ''; position: absolute; left: 22px; top: 100%;
+  border: 7px solid transparent; border-top-color: #fffdf7; border-bottom: 0;
+}
+.findus-fab.show-hint .findus-hint { opacity: 1; transform: translateY(0); }
+
+/* the sticky order bar already carries a Directions button — on phones the
+   floating pin was permanently sitting on top of menu prices */
+@media (max-width: 760px) {
+  .findus-fab.findus-fab--redundant { display: none; }
+}
+
+/* hide while the Visit/map section is on screen (button is right there) */
+.findus-fab.findus-hidden { opacity: 0; pointer-events: none; transform: translateY(18px) scale(0.92); }
+
+/* mobile: compact circular icon so it never collides with the cart pill */
+@media (max-width: 560px) {
+  .findus-fab { left: 16px; bottom: 24px; padding: 0; border-radius: 50%; }
+  .findus-pin { width: 58px; height: 58px; }
+  .findus-pin svg { width: 28px; height: 28px; }
+  .findus-text { display: none; }
+  .findus-hint { left: -2px; }
+}
+
+/* ═══════════════ MENU / CARD POLISH ═══════════════ */
+body.page-home .cat-wrap { box-shadow: 0 14px 34px rgba(0,0,0,0.35); }
+body.page-home .card { border-radius: 20px; }
+body.page-home .card:hover { transform: translateY(-8px) scale(1.015); }
+body.page-home .add-cart-btn, .card button { transition: transform 0.2s var(--rd-ease), box-shadow 0.2s; }
+body.page-home .add-cart-btn:hover { box-shadow: 0 8px 22px rgba(201,168,76,0.35); }
+body.page-home .section-label-text { letter-spacing: 0.4px; }
+
+/* footer address becomes a directions link */
+.footer-address-link { color: inherit; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+.footer-address-link:hover { color: var(--rd-gold-bright); text-decoration: underline; text-underline-offset: 3px; }
+
+/* ═══════════════ SCROLL REVEAL (new sections) ═══════════════ */
+.rd-reveal { opacity: 0; transform: translateY(26px); transition: opacity 0.7s var(--rd-ease), transform 0.7s var(--rd-ease); }
+.rd-reveal.rd-visible { opacity: 1; transform: translateY(0); }
+
+/* ═══════════════ LIGHT MODE TWEAKS ═══════════════ */
+body.page-home.light-mode .hero-trust .trust-main { color: #17150f; }
+
+/* ═══════════════ REDUCED MOTION ═══════════════ */
+@media (prefers-reduced-motion: reduce) {
+  .rd-ticker-track, .hero h1 em, .hero-float-card,
+  .findus-pin svg, .findus-pin::after, .findus-fab { animation: none !important; }
+  .rd-reveal { opacity: 1; transform: none; transition: none; }
+  body.page-home .hero-visual-frame { transform: none; }
+}
+
+/* ═══════════════ AD-TRAFFIC CONVERSION PASS ═══════════════ */
+
+/* hero deal strip — the offer, above the fold */
+.hero-deal {
+  display: flex; align-items: center; gap: 14px;
+  margin-top: 26px; max-width: 520px;
+  padding: 14px 18px; border-radius: 18px;
+  background: linear-gradient(120deg, rgba(201,168,76,0.20), rgba(201,168,76,0.07));
+  border: 1px solid rgba(233,201,110,0.5);
+  backdrop-filter: blur(10px);
+  color: #f5ecd7; text-decoration: none;
+  box-shadow: 0 14px 36px rgba(0,0,0,0.4);
+  transition: transform 0.25s var(--rd-ease), box-shadow 0.25s;
+  -webkit-tap-highlight-color: transparent;
+}
+.hero-deal:hover { transform: translateY(-3px); box-shadow: 0 18px 44px rgba(201,168,76,0.28); }
+.hero-deal:active { transform: scale(0.98); }
+.hero-deal:focus-visible { outline: 2.5px solid var(--rd-gold-bright); outline-offset: 3px; }
+.hero-deal-fire { font-size: 26px; line-height: 1; animation: rdFloat 2.6s ease-in-out infinite; }
+.hero-deal-text { flex: 1; min-width: 0; line-height: 1.3; }
+.hero-deal-text strong { display: block; font-size: 15.5px; font-weight: 800; }
+.hero-deal-text small { font-size: 12px; color: #cfc6ab; font-weight: 400; }
+.hero-deal-price {
+  font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 700;
+  color: var(--rd-gold-bright); white-space: nowrap;
+}
+.hero-deal-arrow { font-size: 20px; color: var(--rd-gold-bright); transition: transform 0.25s; }
+.hero-deal:hover .hero-deal-arrow { transform: translateX(4px); }
+@media (max-width: 880px) { .hero-deal { margin-inline: auto; text-align: left; } }
+/* phones: the strip was squeezing the title into 4 lines between the icon
+   and the price — drop the sub-line and let the price breathe */
+@media (max-width: 560px) {
+  .hero-deal { gap: 10px; padding: 12px 14px; }
+  .hero-deal-fire { font-size: 22px; }
+  .hero-deal-text strong { font-size: 14px; }
+  .hero-deal-text small { display: none; }
+  .hero-deal-price { font-size: 20px; }
+  .hero-deal-arrow { display: none; }
+}
+
+/* sticky mobile order bar — pinned conversion for ad traffic */
+.sticky-order-bar { display: none; }
+@media (max-width: 760px) {
+  .sticky-order-bar {
+    display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: 8px;
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 880;
+    padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+    background: rgba(8, 8, 6, 0.92);
+    backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+    border-top: 1px solid rgba(201,168,76,0.3);
+    box-shadow: 0 -10px 34px rgba(0,0,0,0.55);
+  }
+  .sob-btn {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+    padding: 9px 6px 7px; border-radius: 14px;
+    font-family: 'Outfit','Jost',sans-serif; font-size: 12px; font-weight: 800; letter-spacing: 0.3px;
+    text-decoration: none; -webkit-tap-highlight-color: transparent;
+    transition: transform 0.18s var(--rd-ease), filter 0.18s;
+  }
+  .sob-btn svg { width: 21px; height: 21px; }
+  .sob-btn:active { transform: scale(0.94); }
+  .sob-btn:focus-visible { outline: 2.5px solid var(--rd-gold-bright); outline-offset: 2px; }
+  .sob-btn--order { background: linear-gradient(135deg, var(--rd-gold-bright), var(--rd-gold-deep)); color: #171204; box-shadow: 0 8px 22px rgba(201,168,76,0.4); }
+  .sob-btn--wa { background: linear-gradient(135deg, #2bd46b, #128c4b); color: #fff; box-shadow: 0 8px 22px rgba(18,140,75,0.4); }
+  .sob-btn--dir { background: linear-gradient(135deg, var(--rd-green-bright), var(--rd-green)); color: #fff; border: 1px solid rgba(233,201,110,0.45); }
+  /* keep floating buttons clear of the bar */
+  body.page-home .cart-fab { bottom: 92px; }
+  .findus-fab { bottom: 92px; }
+  /* footer never hides behind the bar */
+  body.page-home .footer { padding-bottom: 110px; }
+}
+
+/* FAQ — local search section */
+.faq-section { padding: clamp(52px, 7vw, 84px) 24px; position: relative; z-index: 1; }
+.faq-inner { max-width: 860px; margin: 0 auto; }
+.faq-eyebrow {
+  font-size: 11px; font-weight: 800; letter-spacing: 3.2px; text-transform: uppercase;
+  color: var(--rd-gold-bright); margin-bottom: 12px;
+}
+.faq-title {
+  font-family: 'Cormorant Garamond','Playfair Display',serif;
+  font-size: clamp(2.2rem, 5vw, 3.4rem); font-weight: 600; line-height: 1.05; color: #f2ecdd;
+  margin-bottom: 30px;
+}
+.faq-title em { font-style: italic; color: var(--rd-gold-bright); }
+.faq-list { display: grid; gap: 12px; }
+.faq-item {
+  background: rgba(14,14,11,0.78); border: 1px solid rgba(201,168,76,0.18);
+  border-radius: 16px; padding: 4px 20px; backdrop-filter: blur(8px);
+  transition: border-color 0.3s;
+}
+.faq-item[open] { border-color: rgba(201,168,76,0.5); }
+.faq-item summary {
+  cursor: pointer; list-style: none; padding: 16px 0;
+  font-family: 'Outfit','Jost',sans-serif; font-size: 16px; font-weight: 700; color: #f2ecdd;
+  display: flex; justify-content: space-between; align-items: center; gap: 14px;
+  -webkit-tap-highlight-color: transparent;
+}
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::after { content: '+'; font-size: 22px; color: var(--rd-gold-bright); transition: transform 0.3s; flex-shrink: 0; }
+.faq-item[open] summary::after { transform: rotate(45deg); }
+.faq-item p { padding: 0 0 18px; font-size: 14.5px; line-height: 1.7; color: #b5af9f; font-weight: 300; max-width: 680px; }
+body.light-mode .faq-title, body.light-mode .faq-item summary { color: #17150f; }
+body.light-mode .faq-item { background: rgba(255,255,255,0.85); }
+body.light-mode .faq-item p { color: #5c574a; }
+
+/* City emphasis — Abuja big & bold in every address block */
+.city-emph {
+  font-size: 1.5em;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1;
+  white-space: nowrap;
+}
+.visit-row .city-emph { color: var(--rd-ink); }
+.footer-address-link .city-emph { color: var(--rd-gold-bright); }
+
+</style> <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -1483,1018 +2051,8 @@ src="https://www.facebook.com/tr?id=975805464852992&ev=PageView&noscript=1"
       }
     });
   })();
-</script> <script defer>
-  /* ─── CONFIG ─── */
-  const PHONE = '2349011724825';
-  const PAYSTACK_KEY = 'pk_live_964be344ae93745d0827899bbdf96140d60f899b';
-  /* ─── IMAGE URL HELPER ─── */
-  function imgUrl(raw, eager) {
-    try {
-      const u = new URL(raw);
-      u.searchParams.set('w', eager ? '400' : '300');
-      u.searchParams.set('q', eager ? '70' : '60');
-      u.searchParams.set('auto', 'format');
-      u.searchParams.set('fit', 'crop');
-      return u.toString();
-    } catch (_) { return raw; }
-  }
-
-  /* ════════════════════════════════════════════════════════════════
-     MENU DATA
-  ════════════════════════════════════════════════════════════════ */
-  /* Exposed on window so Supabase price loader can patch
-     prices in real-time without touching the rest of this script. */
-  const items = window.__menuItems = [
-
-    /* ── RICE MEAL ── */
-    { id:80, cat:'rice', name:'Jollof Rice',                         price:3000, desc:'Party jollof rice.',                                                           rating:9.4, popular:true,
-      img:'images/jollof-rice.webp' },
-    { id:87, cat:'rice', name:'Jollof Rice + Chicken',               price:5600, desc:'Perfectly seasoned party jollof rice served with chicken.',                    rating:9.2, popular:true,
-      img:'images/jollof-chicken.webp' },
-    { id:81, cat:'rice', name:'Fried Rice',                          price:3500, desc:'Nigerian fried rice.',                                                         rating:9.1,
-      img:'images/fried-rice.webp' },
-    { id:120, cat:'rice', name:'Chinese Fried Rice',                 price:5000, desc:'Basmati rice sautéed with shrimps and tasty Chinese seasons.',                rating:9.0,
-      img:'images/chinese-fried-rice.webp' },
-    { id:82, cat:'rice', name:'Basmati White Rice and Stew',                  price:5000, desc:'Premium basmati white rice.',                                                  rating:8.9,
-      img:'images/basmati-white-rice.webp' },
-    { id:83, cat:'rice', name:'Coconut Basmati Rice',                price:5000, desc:'Fragrant coconut basmati rice.',                                               rating:9.0,
-      img:'images/coconut-basmati-rice.webp' },
-    { id:121, cat:'rice', name:'Seafood Sauce with Basmati Rice',    price:9200, desc:'A sauce of calamari fish, prawns and shrimps served with basmati rice.',      rating:9.6, popular:true,
-      img:'images/seafood-sauce-with-basmati-rice.webp' },
-    { id:85, cat:'rice', name:'White Rice and Stew',                 price:4000, desc:'Plain white rice served with stew.',                                          rating:8.6,
-      img:'images/white-rice.webp' },
-
-    /* ── NIGERIAN SOUP ── */
-    { id:30, cat:'soup', name:'Ogbono',                              price:3000, desc:'Classic Nigerian ogbono draw soup.',                                           rating:9.0,
-      img:'images/ogbono.webp' },
-    { id:31, cat:'soup', name:'Egusi',                               price:3000, desc:'Rich melon seed soup.',                                                        rating:9.3, popular:true,
-      img:'images/egusi.webp' },
-    { id:32, cat:'soup', name:'Okro',                                price:3500, desc:'Fresh okro soup.',                                                             rating:8.8,
-      img:'images/okro.webp' },
-    { id:33, cat:'soup', name:'Afang',                               price:3500, desc:'Traditional Afang soup.',                                                      rating:9.1,
-      img:'images/afang.webp' },
-    { id:35, cat:'soup', name:'Vegetable Soup',                           price:3500, desc:'Fresh vegetable soup.',                                                        rating:8.8,
-      img:'images/vegetable.webp' },
-    { id:36, cat:'soup', name:'Fisherman Soup',                      price:16000, desc:'Special fisherman soup.',                                                     rating:9.5,
-      img:'images/fisherman-soup.webp' },
-    { id:37, cat:'soup', name:'Seafood Okro',                        price:16000, desc:'Premium seafood okro soup.',                                                  rating:9.6, popular:true,
-      img:'images/seafood-okro.webp' },
-
-    /* ── SWALLOW ── */
-    { id:60, cat:'swallow', name:'Semo (per wrap)',                  price:600,  desc:'Per wrap. Served with soup of choice.',                                        rating:8.6,
-      img:'images/semo.webp' },
-    { id:61, cat:'swallow', name:'Eba/Garri (per wrap)',             price:600,  desc:'Per wrap. Served with soup of choice.',                                        rating:8.6,
-      img:'images/eba.webp' },
-    { id:62, cat:'swallow', name:'Oatmeal (per wrap)',               price:1000, desc:'Per wrap. Smooth oatmeal swallow.',                                           rating:8.6,
-      img:'images/semo.webp' },
-    { id:63, cat:'swallow', name:'Plantain Flour (per wrap)',        price:1000, desc:'Per wrap. Smooth plantain flour swallow.',                                    rating:8.5,
-      img:'images/plantain-flour.webp' },
-    { id:64, cat:'swallow', name:'Poundo Yam (per wrap)',            price:1000, desc:'Per wrap. Smooth poundo yam swallow.',                                        rating:8.8,
-      img:'images/poundo-yam.webp' },
-
-    /* ── PROTEIN ── */
-    { id:50, cat:'protein', name:'Beef',                              price:1500, desc:'Fried / grilled beef.',                               rating:8.7,
-      img:'images/beef.webp' },
-    { id:51, cat:'protein', name:'Goat Meat',                         price:1500, desc:'Tender goat meat.',                                    rating:8.8,
-      img:'images/goat-meat.webp' },
-    { id:52, cat:'protein', name:'Chicken (1/8)',                    price:2600, desc:'Fried or grilled chicken, 1/8 portion.',                                       rating:8.7,
-      img:'images/chicken-eighth.webp' },
-    { id:53, cat:'protein', name:'Chicken (1/4)',                    price:5000, desc:'Fried or grilled chicken, 1/4 portion.',                                       rating:9.3, popular:true,
-      img:'images/chicken-quarter.webp' },
-    { id:54, cat:'protein', name:'Catfish',                          price:5000, desc:'Grilled or fried catfish.',                                                    rating:9.0,
-      img:'images/catfish.webp' },
-    { id:55, cat:'protein', name:'Croaker',                          price:6000, desc:'Grilled or fried croaker fish.',                                               rating:9.1,
-      img:'images/croake.webp' },
-    { id:56, cat:'protein', name:'Jumbo size snail',                 price:7500, desc:'Per lobe. Perfectly seasoned snail.',                                          rating:9.5,
-      img:'images/snail.webp' },
-
-    /* ── CHIPS & FRIES ── */
-    { id:1,  cat:'chips', name:'Fried Yam Chips',                   price:3000, desc:'Served with Stew.',                                                             rating:8.7,
-      img:'images/yam-chips.webp' },
-    { id:2,  cat:'chips', name:'Sweet Potatoes (Large Size)',        price:2500, desc:'Served with Stew.',                                                             rating:8.6,
-      img:'images/sweet-potatoes-large.webp' },
-    { id:3,  cat:'chips', name:'Sweet Potatoes (Regular Size)',      price:1300, desc:'Sweet potato chips.',                                                           rating:8.5,
-      img:'images/sweet-potatoes-regular.webp' },
-    { id:4,  cat:'chips', name:'French Fries (Large Size)',          price:2500, desc:'Served with ketchup.',                                                          rating:9.2, popular:true,
-      img:'images/french-fries-large.webp' },
-    { id:5,  cat:'chips', name:'French Fries (Regular Size)',        price:1300, desc:'Served with ketchup.',                                                          rating:8.6,
-      img:'images/french-fries-regular.webp' },
-    { id:6,  cat:'chips', name:'Fried Plantain',                    price:2000, desc:'Served with stew.',                                                             rating:8.7,
-      img:'images/plantain.webp' },
-    { id:7,  cat:'chips', name:'Chef Precious Chips & Chicken',      price:7200, desc:'Special crispy fresh fries & soulfully spiced fried ¼ chicken.',               rating:9.5, popular:true,
-      img:'images/chef-precious-chips-and-chicken.webp' },
-    { id:8,  cat:'chips', name:'Yam Porridge',                       price:4000, desc:'Rich and hearty Nigerian yam porridge.',                                        rating:8.8,
-      img:'images/yam-porridge.webp' },
-    { id:9,  cat:'chips', name:'Plain Omelette',                     price:3000, desc:'Fluffy plain omelette.',                                                        rating:8.5,
-      img:'images/plain-omelette.webp' },
-    { id:10, cat:'chips', name:'Sardine Omelette',                   price:5000, desc:'Omelette with sardine filling.',                                                rating:8.7,
-      img:'images/sardine-omelette.webp' },
-
-    /* ── NIGERIA PEPPER SOUP ── */
-    { id:20, cat:'pepper-soup', name:'Chicken Pepper Soup',          price:5000, desc:'Served with Bread Rolls.',                                                     rating:9.3, popular:true,
-      img:'images/chicken-pepper-soup.webp' },
-    { id:21, cat:'pepper-soup', name:'Goat Meat Pepper Soup',        price:5000, desc:'Served with Bread Rolls.',                                                     rating:9.0,
-      img:'images/goat-meat-pepper-soup.webp' },
-    { id:22, cat:'pepper-soup', name:'Catfish Pepper Soup',          price:6000, desc:'Served with Bread Rolls.',                                                     rating:9.1,
-      img:'images/fish-pepper-soup.webp' },
-    { id:23, cat:'pepper-soup', name:'Croaker Fish Pepper Soup',     price:6000, desc:'Served with Bread Rolls.',                                                     rating:9.0,
-      img:'images/croaker-fish-pepper-soup.webp' },
-    { id:24, cat:'pepper-soup', name:'Dry Fish Pepper Soup',         price:6500, desc:'Served with Bread Rolls.',                                                     rating:8.9,
-      img:'images/dry-fish-pepper-soup.webp' },
-
-    /* ── SALAD & SANDWICHES ── */
-    { id:40, cat:'salad', name:'Chicken Caesar Salad',               price:9000, desc:'Farm fresh lettuce, cucumber, chicken breast, parmesan cheese, almond seeds, green & black olives, mustard sauce.', rating:9.2,
-      img:'images/chicken-caesar-salad.webp' },
-    { id:41, cat:'salad', name:'Timeout Salad',                      price:8500, desc:'Lettuce, shredded carrots, bell pepper, chicken breast, cabbage, cucumber, almond nuts, green and black olives.', rating:9.0,
-      img:'images/timeout-salad.webp' },
-    { id:43, cat:'salad', name:'Chicken Club Sandwich',              price:4800, desc:'Sliced tomato, seasoned chicken crumbs, lettuce, cucumber, served with crispy French fries.',                     rating:8.9,
-      img:'images/chicken-club-sandwich.webp' },
-    { id:45, cat:'salad', name:'Salad (Coleslaw)',                   price:1500, desc:'Creamy coleslaw salad.',                                                       rating:8.6,
-      img:'images/salad-coleslaw.webp' },
-    { id:46, cat:'salad', name:'Vegetable Salad',                    price:4500, desc:'Fresh vegetable salad.',                                                       rating:8.7,
-      img:'images/vegetable-salad.webp' },
-
-    /* ── PASTA ── */
-    { id:70, cat:'pasta', name:'Indomie (Special) Egg',              price:3500, desc:'Special indomie with egg.',                                                    rating:8.8,
-      img:'images/indomie-special-egg.webp' },
-    { id:71, cat:'pasta', name:'Indomie with 1/8 Chicken',           price:5500, desc:'Indomie noodles served with 1/8 chicken.',                                    rating:9.0,
-      img:'images/indomie-with-chicken.webp' },
-    { id:72, cat:'pasta', name:'Spaghetti Napolitano',                price:3500, desc:'Classic spaghetti napolitano.',                                               rating:8.9,
-      img:'images/spaghetti-napolitano.webp' },
-    { id:73, cat:'pasta', name:'Spaghetti Napolitano with Fish (Catfish or Croaker)', price:9000, desc:'Spaghetti napolitano served with catfish or croaker.', rating:9.4,
-      img:'images/spaghetti-napolitano-with-fish.webp' },
-
-    /* ── BEANS SPECIALE ── */
-    { id:90, cat:'beans', name:'Vegetable Beans',                    price:4000, desc:'Delicious honey beans garnished with fresh vegetables.',                       rating:8.9,
-      img:'images/vegetable-beans.webp' },
-    { id:91, cat:'beans', name:'Akidi (Black Beans) with Yam/Plantain/Sweet Potato', price:5500, desc:'Black beans served with choice of yam, plantain or sweet potato.',          rating:9.1,
-      img:'images/akidi-black-beans.webp' },
-
-    /* ── BURGERS & SHAWARMA ── */
-    { id:100, cat:'burger', name:'Chicken/Beef Burger without French Fries', price:3000, desc:'Beef/chicken patty, lettuce, cheese, tomatoes, steamed onions, cucumber.',    rating:8.8,
-      img:'images/chicken-beef-burger.webp' },
-    { id:101, cat:'burger', name:'Chicken/Beef Burger with Fries (Regular)', price:4300, desc:'Burger with regular size french fries.',                              rating:9.2, popular:true,
-      img:'images/chicken-beef-burger-with-fries-regular.webp' },
-    { id:102, cat:'burger', name:'Chicken/Beef Burger with Fries (Large)', price:5500, desc:'Burger with large size french fries.',                                  rating:9.1,
-      img:'images/chicken-beef-burger-with-fries-large.webp' },
-    { id:103, cat:'burger', name:'Regular Shawarma (Beef/Chicken/Goat)', price:3700, desc:'Regular-sized shawarma.',                                                 rating:8.9,
-      img:'images/regular-shawarma.webp' },
-    { id:104, cat:'burger', name:'Jumbo Shawarma (Beef/Chicken/Goat)', price:4800, desc:'Jumbo-sized shawarma.',                                                     rating:9.2,
-      img:'images/jumbo-shawarma.webp' },
-    { id:105, cat:'burger', name:'Extra Sausage',                    price:800,  desc:'Add extra sausage to your order.',                                             rating:8.5,
-      img:'images/extra-sausage.webp' },
-    { id:106, cat:'burger', name:'Extra Burger Patty',               price:1600, desc:'Add an extra patty to your burger.',                                          rating:8.6,
-      img:'images/extra-burger-patty.webp' },
-
-    /* ── SPECIAL CHOPS ── */
-    { id:111, cat:'chops', name:'Pepper Goatmeat',                   price:5500, desc:'Spicy pepper goat meat.',                                                     rating:9.2,
-      img:'images/pepper-goat-meat.webp' },
-    { id:112, cat:'chops', name:'Pepper Beef',                       price:5500, desc:'Spicy pepper beef.',                                                          rating:9.1,
-      img:'images/pepper-beef.webp' },
-    { id:113, cat:'chops', name:'Pepper Chicken',                    price:5500, desc:'Spicy pepper chicken.',                                                       rating:9.3,
-      img:'images/pepper-chicken.webp' },
-    { id:114, cat:'chops', name:'Goat Head (Isi Ewu)',                price:10000, desc:'Traditional Isi Ewu — goat head pepper soup.',                              rating:9.5,
-      img:'images/goat-head-isi-ewu.webp' },
-    { id:116, cat:'chops', name:'Pepper Catfish',                    price:6000, desc:'Spicy pepper catfish.',                                                       rating:9.2,
-      img:'images/pepper-catfish.webp' },
-
-    /* ── CHINESE SPECIAL ── */
-
-
-    /* ── DRINKS/JUICES ── */
-    { id:130, cat:'drinks', name:'Water',                            price:500,  desc:'Table water.',                                                                 rating:8.5,
-      img:'images/water.webp' },
-    { id:131, cat:'drinks', name:'Minerals',                         price:600,  desc:'Chilled soft drink.',                                                          rating:8.5,
-      img:'images/minerals.webp' },
-    { id:132, cat:'drinks', name:'Malt',                             price:1200, desc:'Premium malt drink.',                                                          rating:8.7,
-      img:'images/malt.webp' },
-    { id:133, cat:'drinks', name:'Five Alive',                       price:2500, desc:'Five Alive fruit juice.',                                                      rating:8.6,
-      img:'images/five-alive.webp' },
-    { id:134, cat:'drinks', name:'Cranberry (Big Pack)',             price:4500, desc:'Big pack cranberry juice.',                                                    rating:8.7,
-      img:'images/cranberry-big-pack.webp' },
-    { id:135, cat:'drinks', name:'Origin Bitters',                   price:2500, desc:'Origin bitters.',                                                             rating:8.6,
-      img:'images/origin-bitters.webp' },
-    { id:136, cat:'drinks', name:'Double Black',                     price:2500, desc:'Double black drink.',                                                         rating:8.6,
-      img:'images/double-black.webp' },
-
-    /* ── BEER ── */
-    { id:144, cat:'beer', name:'M/Extra Smooth',                     price:1500, desc:'Malta extra smooth.',                                                          rating:8.5,
-      img:'images/m-extra-smooth.webp' },
-
-    /* ── FRESH JUICE ── */
-    { id:160, cat:'juice', name:'Orange Juice (35cl)',               price:3000, desc:'Freshly squeezed orange juice.',                                               rating:9.1,
-      img:'images/orange-juice.webp' },
-    { id:161, cat:'juice', name:'Watermelon Juice (35cl)',           price:2600, desc:'Fresh watermelon juice.',                                                      rating:9.0,
-      img:'images/watermelon-juice.webp' },
-    { id:162, cat:'juice', name:'Watermelon & Orange (35cl)',        price:3000, desc:'Blend of watermelon and orange.',                                              rating:9.1,
-      img:'images/watermelon-and-orange-juice.webp' },
-    { id:163, cat:'juice', name:'Mix of Orange & Pineapple (35cl)',  price:3500, desc:'Orange and pineapple blend.',                                                  rating:8.9,
-      img:'images/mix-orange-and-pineapple.webp' },
-    { id:164, cat:'juice', name:'Mix of Apple & Cucumber (35cl)',    price:3500, desc:'Apple and cucumber blend.',                                                    rating:8.9,
-      img:'images/mix-apple-and-cucumber.webp' },
-    { id:165, cat:'juice', name:'Mix of Carrot, Pineapple & Apple (35cl)', price:3500, desc:'Carrot, pineapple and apple blend.',                                   rating:9.0,
-      img:'images/mix-carrot-pineapple-apple.webp' },
-    { id:166, cat:'juice', name:'Mix of Apple, Pineapple, Cucumber (35cl)', price:3600, desc:'Apple, pineapple and cucumber blend.',                                 rating:8.9,
-      img:'images/mix-apple-pineapple-cucumber.webp' },
-    { id:167, cat:'juice', name:'Any Other Mixture of Choice (35cl)', price:3600, desc:'Custom juice blend of your choice.',                                         rating:9.2, popular:true,
-      img:'images/any-other-mixture.webp' },
-
-    /* ── WHISKY ── */
-    { id:188, cat:'whisky', name:'Observatory 20',                   price:57000,  desc:'Observatory 20 premium spirit.',                                             rating:9.0,
-      img:'images/observatory-20.webp' },
-
-    /* ── RED/WHITE WINES ── */
-    { id:190, cat:'wine', name:'Escudo Rojo',                        price:38000,  desc:'Premium Chilean red wine.',                                                  rating:9.1,
-      img:'images/escudo-rojo.webp' },
-    { id:191, cat:'wine', name:'Carlo Rossi',                        price:15000,  desc:'Carlo Rossi red wine.',                                                      rating:8.7,
-      img:'images/carlo-rossi.webp' },
-    { id:192, cat:'wine', name:'Carlo Rossi (Sweet)',                price:20000,  desc:'Carlo Rossi sweet wine.',                                                    rating:8.8,
-      img:'images/carlo-rossi-sweet.webp' },
-    { id:193, cat:'wine', name:'Four Cousins',                       price:13000,  desc:'Four Cousins South African wine.',                                           rating:8.6,
-      img:'images/four-cousins.webp' },
-
-    /* ── CHAMPAGNE ── */
-    { id:200, cat:'champagne', name:'Moët Rosé',                     price:290000, desc:'Moët & Chandon Rosé Impérial champagne.',                                   rating:9.6,
-      img:'images/moet-rose.webp' },
-    { id:201, cat:'champagne', name:'Moët Brut',                     price:220000, desc:'Moët & Chandon Brut Impérial champagne.',                                   rating:9.5,
-      img:'images/moet-brut.webp' },
-    { id:202, cat:'champagne', name:'Veuve Clicquot Brut',           price:260000, desc:'Veuve Clicquot Yellow Label Brut.',                                          rating:9.5,
-      img:'images/veuve-clicquot-brut.webp' },
-    { id:203, cat:'champagne', name:'Veuve Clicquot Rosé',           price:300000, desc:'Veuve Clicquot Rosé champagne.',                                             rating:9.6,
-      img:'images/veuve-clicquot-rose.webp' },
-    { id:204, cat:'champagne', name:'Andre Rosé',                    price:32000,  desc:'Andre Rosé sparkling wine.',                                                 rating:8.9,
-      img:'images/andre-rose.webp' },
-    { id:205, cat:'champagne', name:'Andre Brut',                    price:25000,  desc:'Andre Brut sparkling wine.',                                                 rating:8.8,
-      img:'images/andre-brut.webp' },
-
-    /* ── PROMO BUNDLE — hidden from menu, only added via the promo button ── */
-    { id:999, cat:'__promo__', name:'Jollof Rice + Chicken (Offer)', price:5600,
-      desc:'Special promo bundle — Jollof Rice & Chicken (1/4).', rating:9.4,
-      img:'images/jollof-chicken.webp' },
-  ];
-
-  const CAT_LABELS = {
-    all:       'All Items',
-    chips:     'Chips & Fries',
-    'pepper-soup': 'Nigeria Pepper Soup',
-    soup:      'Nigerian Soup',
-    salad:     'Salad & Sandwiches',
-    protein:   'Protein',
-    swallow:   'Swallow',
-    pasta:     'Pasta',
-    rice:      'Rice Meal',
-    beans:     'Beans Speciale',
-    burger:    'Burgers & Shawarma',
-    chops:     'Special Chops',
-    chinese:   'Chinese Special',
-    drinks:    'Drinks/Juices',
-    beer:      'Beer',
-    juice:     'Fresh Juice',
-    cocktails: 'Cocktails',
-    whisky:    'Whisky',
-    wine:      'Red/White Wines',
-    champagne: 'Champagne',
-  };
-
-  /* ─── PROMO ENGINE ─── */
-  /**
-   * Drink categories excluded from food promo.
-   * Promo is for food items ONLY — not drinks, beer, juice, cocktails, whisky, wine, or champagne.
-   */
-  const DRINK_CATS = new Set(['drinks', 'beer', 'juice', 'cocktails', 'whisky', 'wine', 'champagne']);
-
-  /* Factory-sealed drinks that do not use takeaway packaging (water, beer, soda, wine, spirits) */
-  const FACTORY_DRINK_CATS = new Set(['drinks', 'beer', 'cocktails', 'whisky', 'wine', 'champagne']);
-
-  /* Specific items EXEMPT from the ₦500 takeaway pack fee:
-     - Jumbo Shawarma (id: 104)
-     - Regular Shawarma (id: 103)
-     - Sweet Potatoes Large Size (id: 2) & Regular Size (id: 3)
-     - French Fries Large Size (id: 4) & Regular Size (id: 5)
-     - Extra Sausage (id: 105)
-     - Extra Burger Patty (id: 106)
-     - Fried Plantain (id: 6)
-     - Beef (id: 50)
-     - Goat Meat (id: 51)
-     - Chicken 1/8 (id: 52)
-     - Chicken 1/4 (id: 53)
-     - Croaker (id: 55)
-     All other menu items carry a compulsory ₦500 takeaway pack fee per unit,
-     including Pepper Soups, Pepper Meat / Special Chops, Burgers, Fresh Juices, Catfish, etc. */
-  const TAKEAWAY_EXEMPT_IDS = new Set([104, 103, 2, 3, 4, 5, 105, 106, 6, 50, 51, 52, 53, 55]);
-  const TAKEAWAY_PACK_FEE   = 500; /* Naira per eligible item */
-
-  function isItemTakeawayEligible(item) {
-    if (!item) return false;
-    /* Fresh juices carry compulsory takeaway pack fee */
-    if (item.cat === 'juice') return true;
-    /* Factory-sealed drinks carry no takeaway pack fee */
-    if (FACTORY_DRINK_CATS.has(item.cat)) return false;
-    /* Specific exempt items */
-    if (TAKEAWAY_EXEMPT_IDS.has(item.id)) return false;
-    /* All other menu items require a takeaway pack */
-    return true;
-  }
-
-  function takeawayPackFee() {
-    return Object.values(cart).filter(function(e) {
-      return isItemTakeawayEligible(e.item);
-    }).reduce(function(sum, e) {
-      return sum + TAKEAWAY_PACK_FEE * e.qty;
-    }, 0);
-  }
-
-  /* ─── CART STATE ─── */
-  let cart = {};
-
-  function cartTotal() {
-    const itemsTotal = Object.values(cart).reduce((s, e) => s + e.item.price * e.qty, 0);
-    return itemsTotal + takeawayPackFee();
-  }
-  function cartCount() { return Object.values(cart).reduce((s, e) => s + e.qty, 0); }
-  function naira(n)    { return '₦' + Number(n).toLocaleString('en-NG'); }
-  function esc(str)    { return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
-  function hi(text, q) {
-    if (!q) return text;
-    return text.replace(new RegExp('(' + esc(q) + ')', 'gi'), '<mark>$1</mark>');
-  }
-
-  /* ═══ TEMPORARY ITEM PAUSES (out of stock) ═══
-     Add an entry here to pause a menu item until a set time.
-     When `until` passes, the item automatically becomes available
-     again — no code change needed to un-pause. */
-  const PAUSED_ITEMS = [
-    { id: 31, until: new Date('2026-09-04T15:00:00+01:00'), back: '3:00 PM' } /* Egusi — out of stock */
-  ];
-
-  function pauseInfo(item) {
-    const p = PAUSED_ITEMS.find(x => x.id === item.id);
-    return (p && p.until.getTime() > Date.now()) ? p : null;
-  }
-  function isItemOut(item) {
-    /* true when the item is flagged out in the data list, time-paused
-       (PAUSED_ITEMS), or disabled live from the admin panel
-       (menu_availability in Firebase). */
-    return !!item.out || !!pauseInfo(item) ||
-           !!(window.__availDisabled && window.__availDisabled[item.id]);
-  }
-
-  function renderCard(item, idx, query) {
-    const rating   = item.rating || 4.5;
-    const paused   = pauseInfo(item);
-    const adminOff = !!(window.__availDisabled && window.__availDisabled[item.id]);
-    const isOut    = !!item.out || !!paused || adminOff;
-    const outLabel = paused ? ('Back at ' + paused.back) : (adminOff ? 'Out of stock' : 'Sold Out');
-    const inCart  = cart[item.id] ? cart[item.id].qty : 0;
-    const eager   = idx < 4;
-    const src     = imgUrl(item.img, eager);
-    const loading = eager ? 'eager' : 'lazy';
-    const fetchp  = eager ? 'high'  : 'auto';
-
-    const isPerPiece = item.id === 50 || item.id === 51;
-    const perPieceLabel = isPerPiece ? `<span style="font-size:13px;color:var(--gold);font-weight:700;letter-spacing:0.5px;white-space:nowrap;">(per piece)</span>` : '';
-    const priceHTML = `<span class="card-price">${naira(item.price)}</span>${perPieceLabel}`;
-
-    return `
-    <article class="card${isOut ? ' is-out' : ''}" id="item-${item.id}" style="animation-delay:${idx * 40}ms"> <div class="card-badges">
-        ${isOut
-          ? `<span class="card-badge paused">⏸ ${outLabel}</span>`
-          : (item.popular ? '<span class="card-badge popular">🔥 Popular</span>' : '')}
-        ${!isOut && item.pricePill === 'Premium' ? '<span class="card-badge">👑 Premium</span>' : ''}
-      </div>
-      <div class="card-img-wrap">
-        <img
-          src="${src}"
-          alt="${item.name}"
-          loading="${loading}"
-          decoding="async"
-          fetchpriority="${fetchp}"
-          referrerpolicy="no-referrer"
-          width="300"
-          height="200"
-        />
-        ${item.rating ? `<div class="card-rating-chip"><span class="rating-star">★</span><span class="rating-num">${rating}</span></div>` : ''}
-      </div>
-      <div class="card-body">
-        <div class="card-name">${hi(item.name, query)}</div>
-        <div class="card-meta">
-          <div class="price-row">
-            ${priceHTML}
-          </div>
-        </div>
-        <div class="card-actions">
-          <button class="add-cart-btn ${inCart > 0 ? 'added' : ''} ${isOut ? 'disabled' : ''}"
-            ${isOut ? 'disabled' : `onclick="addToCart(${item.id})"`}>
-            ${isOut
-              ? `⏸ ${outLabel}`
-              : (inCart > 0 ? `✓ In Cart (${inCart})` : '+ Add to Cart')}
-          </button>
-        </div>
-      </div>
-    </article>`;
-  }
-
-  /* ─── MENU STATE ─── */
-  let activeCat = 'all';
-  let query     = '';
-
-  function filtered() {
-    let list = activeCat === 'all' ? items : items.filter(i => i.cat === activeCat);
-    list = list.filter(i => i.cat !== '__promo__'); /* always hide promo bundle from grid */
-    if (query) {
-      const q = query.toLowerCase();
-      list = list.filter(i =>
-        i.name.toLowerCase().includes(q) ||
-        i.desc.toLowerCase().includes(q) ||
-        i.cat.toLowerCase().includes(q)
-      );
-    }
-    return list;
-  }
-
-  /* Also exposed so Supabase price loader can call it after patching prices. */
-  window.__renderMenu = render;
-  function render() {
-    const grid    = document.getElementById('menuGrid');
-    const label   = document.getElementById('sectionLabel');
-    const countEl = document.getElementById('sectionCount');
-    const bar     = document.getElementById('searchBar');
-    const termEl  = document.getElementById('searchTerm');
-    const list    = filtered();
-
-    label.textContent   = CAT_LABELS[activeCat] || 'All Items';
-    countEl.textContent = list.length + (list.length === 1 ? ' dish' : ' dishes');
-    if (query) { bar.classList.add('visible'); termEl.textContent = '"' + query + '"'; }
-    else bar.classList.remove('visible');
-
-    if (!list.length) {
-      grid.innerHTML = `<div class="no-results"><span class="no-results-icon">${query ? '🔍' : '🍽'}</span><div class="no-results-text">${query ? 'No dishes match "' + query + '"' : 'Nothing here yet!'}</div>${query ? '<div class="no-results-hint">Try a different word.</div>' : ''}</div>`;
-      return;
-    }
-    grid.innerHTML = list.map((item, i) => renderCard(item, i, query)).join('');
-    document.querySelectorAll('.card').forEach(card => {
-      card.classList.add('fade-in');
-      observer.observe(card);
-    });
-  }
-
-  /* ─── INTERSECTION OBSERVER ───
-     Declared EARLY on purpose: the first render() can fire from
-     enforcePausedItems() below (auto-unpause of expired items), and
-     render() needs `observer` to already exist or the whole script
-     dies with "Cannot access 'observer' before initialization". */
-  const observer = new IntersectionObserver(function (entries) {
-    entries.forEach(function (entry) {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('show');
-        observer.unobserve(entry.target);
-      }
-    });
-  }, { rootMargin: '0px 0px 200px 0px', threshold: 0 });
-
-  /* ─── CART FUNCTIONS ─── */
-  function addToCart(id) {
-    const item = items.find(i => i.id === id);
-    if (!item) return;
-    if (isItemOut(item)) return; /* paused / sold out — cannot be added */
-    if (cart[id]) cart[id].qty++;
-    else cart[id] = { item, qty: 1 };
-    updateCartUI();
-    render();
-    const fab = document.getElementById('cartFab');
-    fab.style.transform = 'scale(1.15)';
-    setTimeout(() => { fab.style.transform = ''; }, 200);
-  }
-
-  /* Enforce item pauses: drop paused items from the cart, and
-     automatically un-pause items once their `until` time passes. */
-  function enforcePausedItems() {
-    let changed = false;
-    for (let i = PAUSED_ITEMS.length - 1; i >= 0; i--) {
-      if (PAUSED_ITEMS[i].until.getTime() <= Date.now()) { PAUSED_ITEMS.splice(i, 1); changed = true; }
-    }
-    for (const id of Object.keys(cart)) {
-      if (isItemOut(cart[id].item)) { delete cart[id]; changed = true; }
-    }
-    if (changed) { updateCartUI(); render(); }
-  }
-  enforcePausedItems();
-  setInterval(enforcePausedItems, 30000);
-
-  window.__updateCartUI = updateCartUI;
-  function updateCartUI() {
-    const count   = cartCount();
-    const total   = cartTotal();
-    const fab     = document.getElementById('cartFab');
-    const countEl = document.getElementById('cartFabCount');
-    const textEl  = document.getElementById('cartFabText');
-
-    countEl.textContent = count;
-    textEl.textContent  = count > 0 ? naira(total) : 'View Cart';
-    fab.classList.toggle('visible', count > 0);
-
-    const itemsEl      = document.getElementById('cartItems');
-    const totalEl      = document.getElementById('cartTotal');
-    const checkBtn     = document.getElementById('checkoutBtn');
-    const takeawayRow  = document.getElementById('takeawayRow');
-    const takeawayEl   = document.getElementById('cartTakeaway');
-
-    const packFee = takeawayPackFee();
-    if (packFee > 0) {
-      takeawayEl.textContent   = naira(packFee);
-      takeawayRow.style.display = '';
-    } else {
-      takeawayRow.style.display = 'none';
-    }
-
-    totalEl.textContent = naira(total);
-checkBtn.disabled   = count === 0 || !isWithinOrderingHours();
-    if (count === 0) {
-      itemsEl.innerHTML = `<div class="cart-empty"><span class="cart-empty-icon">🛒</span>Your cart is empty.<br/>Add items from the menu!</div>`;
-      return;
-    }
-
-    itemsEl.innerHTML = Object.values(cart).map(({ item, qty }) => {
-      const cartPriceHTML = `<span>${naira(item.price * qty)}</span>`;
-
-      return `
-      <div class="cart-item">
-        <img class="cart-item-img" src="${imgUrl(item.img, false)}" alt="${item.name}" loading="lazy" decoding="async" referrerpolicy="no-referrer"/>
-        <div class="cart-item-info">
-          <div class="cart-item-name">${item.name}</div>
-          <div class="cart-item-price">${cartPriceHTML}</div>
-        </div>
-        <div class="cart-qty">
-          <button class="qty-btn ${qty === 1 ? 'remove' : ''}" onclick="changeQty(${item.id}, -1)">${qty === 1 ? '🗑' : '−'}</button>
-          <span class="qty-num">${qty}</span>
-          <button class="qty-btn" onclick="changeQty(${item.id}, 1)">+</button>
-        </div>
-      </div>`;
-    }).join('');
-  }
-
-  function changeQty(id, delta) {
-    if (!cart[id]) return;
-    cart[id].qty += delta;
-    if (cart[id].qty <= 0) delete cart[id];
-    updateCartUI();
-    render();
-  }
-
-  /* ─── CART DRAWER ─── */
-  function openCart() {
-    document.getElementById('cartOverlay').classList.add('open');
-    document.getElementById('cartDrawer').classList.add('open');
-    document.body.style.overflow = 'hidden';
-    const withinHours = isWithinOrderingHours();
-    document.getElementById('checkoutBtn').disabled = !withinHours;
-
-    let cartNoteHTML;
-    if (withinHours) {
-      cartNoteHTML = '🔒 Secured by Paystack · Cards, Bank Transfer & USSD';
-    } else if (window.__sitePaused) {
-      const msg = window.__pauseMessage
-        ? window.__pauseMessage
-        : 'Online ordering is currently paused. Please check back soon.';
-      cartNoteHTML = '🚫 <strong style="font-size:15px;color:#ff6b6b;display:block;text-align:center;line-height:1.6;">' + msg + '</strong>';
-    } else {
-      cartNoteHTML = '🚫 <strong style="font-size:15px;color:#ff6b6b;display:block;text-align:center;line-height:1.6;">We are currently closed.<br/>Orders accepted daily<br/>9am – 10pm (Abuja time)</strong>';
-    }
-    document.getElementById('cartNote').innerHTML = cartNoteHTML;
-  }
-  function closeCart() {
-    document.getElementById('cartOverlay').classList.remove('open');
-    document.getElementById('cartDrawer').classList.remove('open');
-    document.body.style.overflow = '';
-  }
-
-  document.getElementById('cartFab').addEventListener('click', openCart);
-document.getElementById('cartClose').addEventListener('click', closeCart);
-document.getElementById('cartOverlay').addEventListener('click', closeCart);
-
-  /* ─── CHECKOUT ─── */
-  function isWithinOrderingHours() {
-    /* 1. Admin has manually paused via Firebase → always closed */
-    if (window.__sitePaused === true) return false;
-    /* 2. Normal opening hours check (Africa/Lagos time) */
-    const now  = new Date();
-    const wat  = new Date(now.toLocaleString('en-US', { timeZone: 'Africa/Lagos' }));
-    const hour = wat.getHours();
-    const day  = wat.getDay(); // 0 = Sunday
-    if (day === 0) return hour >= 12 && hour < 22;
-    return hour >= 9 && hour < 22;
-  }
-  document.getElementById('checkoutBtn').addEventListener('click', function () {
-    closeCart();
-    setTimeout(function () { document.getElementById('modalOverlay').classList.add('open'); }, 300);
-  });
-  document.getElementById('modalCancel').addEventListener('click', function () {
-    document.getElementById('modalOverlay').classList.remove('open');
-    setTimeout(openCart, 300);
-  });
-
-  document.getElementById('modalPay').addEventListener('click', function () {
-    const name    = document.getElementById('custName').value.trim();
-    const email   = document.getElementById('custEmail').value.trim();
-    const phone   = document.getElementById('custPhone').value.trim();
-    const address = document.getElementById('custAddress').value.trim();
-
-    if (!name || !email || !phone || !address) { alert('Please fill in all fields to continue.'); return; }
-    if (!email.includes('@')) { alert('Please enter a valid email address.'); return; }
-
-    const total      = cartTotal();
-    const packFee    = takeawayPackFee();
-    const orderItems = Object.values(cart).map(({ item, qty }) =>
-      item.name + ' x' + qty + ' = ' + naira(item.price * qty)
-    ).join('\n') + (packFee > 0 ? '\n📦 Takeaway Pack = ' + naira(packFee) : '');
-
-    const payBtn = document.getElementById('modalPay');
-    payBtn.disabled    = true;
-    payBtn.textContent = 'Opening payment…';
-
-    /* ── Load Paystack on first checkout only (not on page load) ── */
-    (function ensurePaystack(after){
-      if (window.PaystackPop && typeof window.PaystackPop.setup === 'function') return after();
-      var s=document.createElement('script');
-      s.src='https://js.paystack.co/v1/inline.js'; s.async=true;
-      s.onload=after;
-      s.onerror=function(){ payBtn.textContent='Payment unavailable'; payBtn.disabled=false;
-        alert('Could not reach the payment service. Please check your connection and try again.'); };
-      document.head.appendChild(s);
-    })(function(){
-
-
-    // Save order details before Paystack opens (in case page reloads on live mobile payments)
-    var _orderSnap = JSON.stringify({ name: name, email: email, phone: phone, address: address, orderItems: orderItems, total: total, packFee: packFee });
- sessionStorage.setItem('pendingOrderData', _orderSnap);
- try { localStorage.setItem('pendingOrderData', _orderSnap); } catch (e) {}
- window.__pendingOrder = { name: name, email: email, phone: phone, address: address, orderItems: orderItems, total: total, packFee: packFee };
-
-    const handler = PaystackPop.setup({
-      key:      PAYSTACK_KEY,
-      email:    email,
-      amount:   total * 100,
-      currency: 'NGN',
-      ref:      'TIMEOUT-' + Date.now(),
-      metadata: {
-        custom_fields: [
-          { display_name: 'Customer Name',    variable_name: 'name',    value: name    },
-          { display_name: 'Phone',            variable_name: 'phone',   value: phone   },
-          { display_name: 'Delivery Address', variable_name: 'address', value: address },
-          { display_name: 'Order Details',    variable_name: 'order',   value: orderItems }
-        ]
-      },
-callback: function(response) {
-    gtag('event', 'conversion', {
-      'send_to': 'AW-18076585067/kdbeCKawpa8cEOuYy6tD',
-      'transaction_id': response.reference
-    });
-    
-    // Read saved order data (survives page reload on live mobile payments)
-    var _saved = {};
-        try {
-          _saved = window.__pendingOrder
-                || JSON.parse(localStorage.getItem('pendingOrderData') || 'null')
-                || JSON.parse(sessionStorage.getItem('pendingOrderData') || 'null')
-                || {};
-        } catch (e) { _saved = {}; }
-
-        var name       = _saved.name       || (typeof name !== 'undefined' ? name : '')             || '';
-        var email      = _saved.email      || (typeof email !== 'undefined' ? email : '')           || '';
-        var phone      = _saved.phone      || (typeof phone !== 'undefined' ? phone : '')           || '';
-        var address    = _saved.address    || (typeof address !== 'undefined' ? address : '')       || '';
-        var orderItems = _saved.orderItems || (typeof orderItems !== 'undefined' ? orderItems : '') || '';
-        var total      = _saved.total      || (typeof total !== 'undefined' ? total : 0)            || 0;
-        var packFee    = _saved.packFee    || (typeof packFee !== 'undefined' ? packFee : 0)        || 0;
-
-        var cartItemsArr = Object.values(cart).map(function(e) {
-          return { name: e.item.name, note: null, qty: e.qty, unitPrice: e.item.price };
-        });
-
-        sessionStorage.setItem('timeoutOrder', JSON.stringify({
-          id:            'TOR-' + Date.now(),
-          reference:     response.reference,
-          method:        'Card',
-          date:          new Date().toISOString(),
-          items:         cartItemsArr,
-          deliveryFee:   0,
-          serviceCharge: 0,
-          takeawayFee:   packFee
-        }));
-// Save to localStorage for admin dashboard
-(function() {
-  var existing = [];
-  try { existing = JSON.parse(localStorage.getItem('timeout_orders') || '[]'); } catch(_) {}
-  var newOrder = {
-    id:        Date.now(),
-    ref:       response.reference,
-    method:    'Card',
-    time:      new Date().toLocaleString('en-NG'),
-    status:    'Pending',
-    total:     total,
-    customer: { name: name, email: email, phone: phone, address: address },
-    items:    Object.values(cart).map(function(e) {
-      return { item: { name: e.item.name, cat: e.item.cat }, qty: e.qty, unitPrice: e.item.price };
-    })
-  };
-  existing.push(newOrder);
-  localStorage.setItem('timeout_orders', JSON.stringify(existing));
-})();
-
-    /* ═══ RELIABLE ORDER LOG (runs in the same scope, has the real values) ═══ */
-    (function () {
-      var rec = {
-        ref: response.reference,
-        name: name || '',
-        phone: phone || '',
-        address: address || '',
-        items: orderItems || '',
-        total: total || 0,
-        status: 'paid',
-        ts: Date.now(),
-        iso: new Date().toISOString(),
-        day: new Date().toLocaleDateString('en-GB', { timeZone: 'Africa/Lagos' })
-      };
-      /* One save, awaited and retried; one purchase event per reference.
-         (Audit #3: this used to fire a fire-and-forget PUT and never check
-         that the order reached the database. Audit #7: purchase fired up to
-         three times for a single order.) */
-      var _save = window.__TOsaveOrder
-        ? window.__TOsaveOrder(rec.ref, rec)
-        : Promise.resolve(false);
-      _save.then(function (ok) {
-        if (!ok && window.__TOorderFallback) window.__TOorderFallback(rec);
-      });
-      if (window.__TOpurchase) window.__TOpurchase(rec.ref, rec.total);
-    })();
-
-
-        // ── AUTO EMAIL NOTIFICATION (Web3Forms) ──────────────────
-        // Fires automatically the moment Paystack confirms payment.
-        // No customer action needed.
-        fetch('https://api.web3forms.com/submit', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            access_key:  '835754e3-15ac-493d-b197-3dfa217d6038',
-            subject:     '🛒 New Order — Timeout Restaurant',
-            from_name:   'Timeout Restaurant Website',
-            to_email:    'anthonynwabuona@gmail.com',
-            Customer:    name,
-            Phone:       phone,
-            Address:     address,
-            'Order Summary': orderItems,
-            'Total Paid':    naira(total),
-            'Payment Ref':   response.reference,
-            'Payment Method':'Card (Paystack)'
-          })
-        }).then(function(res) {
-          return res.json();
-        }).then(function(data) {
-          if (data && data.success) {
-            console.log('✅ Web3Forms email sent successfully');
-          } else {
-            console.warn('⚠️ Web3Forms email may not have sent:', data);
-          }
-        }).catch(function(err) {
-          console.warn('❌ Web3Forms notification failed:', err);
-        });
-        // ─────────────────────────────────────────────────────────
-
-        showSuccess(response.reference, name, phone, address, orderItems, total);
-      },
-      onClose: function () {
-        history.replaceState(null, '', '/');
-        payBtn.disabled    = false;
-        payBtn.textContent = 'Pay Now 🔒';
-      }
-    });
-
-    handler.openIframe();
-    });
-  });
-
-  /* ─── SUCCESS ─── */
-  function showSuccess(ref, name, phone, address, orderItems, total) {
-    document.getElementById('successRef').textContent = ref;
-    document.getElementById('successOverlay').classList.add('open');
-
-    const msg = '✅ *New Order — Timeout Restaurant*\n\n' +
-      '👤 *Customer:* ' + name + '\n' +
-      '📞 *Phone:* '    + phone   + '\n' +
-      '📍 *Address:* '  + address + '\n\n' +
-      '🛒 *Order Summary:*\n' + orderItems + '\n\n' +
-      '💰 *Total Paid:* ' + naira(total) + '\n' +
-      '🧾 *Payment Ref:* ' + ref + '\n\n' +
-      'Payment confirmed via Paystack ✅';
-
-    document.getElementById('successWaBtn').onclick = function () {
-      window.open('https://wa.me/' + PHONE + '?text=' + encodeURIComponent(msg), '_blank');
-    };
-
-    cart = {};
-    updateCartUI();
-    render();
-  }
-
-  document.getElementById('successDoneBtn').addEventListener('click', function () {
-    document.getElementById('successOverlay').classList.remove('open');
-  });
-
-  /* ─── CATEGORY NAV ─── */
-  document.getElementById('catNav').addEventListener('click', function (e) {
-    const btn = e.target.closest('.cat-btn');
-    if (!btn) return;
-    document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    activeCat = btn.dataset.cat;
-    query     = '';
-    document.getElementById('searchInput').value = '';
-    document.getElementById('searchClear').classList.remove('visible');
-    render();
-    const menuEl = document.getElementById('menuSection');
-    const navH   = document.querySelector('.cat-wrap').offsetHeight;
-    const top    = menuEl.getBoundingClientRect().top + window.scrollY - navH - 10;
-    window.scrollTo({ top: top, behavior: 'smooth' });
-  });
-
-  /* ─── SEARCH ─── */
-  const searchInput = document.getElementById('searchInput');
-  const searchClear = document.getElementById('searchClear');
-
-  searchInput.addEventListener('input', function () {
-    query = searchInput.value.trim();
-    searchClear.classList.toggle('visible', query.length > 0);
-    if (query && activeCat !== 'all') {
-      activeCat = 'all';
-      document.querySelectorAll('.cat-btn').forEach(b =>
-        b.classList.toggle('active', b.dataset.cat === 'all')
-      );
-    }
-    render();
-  });
-
-  function doClearSearch() {
-    query = ''; searchInput.value = '';
-    searchClear.classList.remove('visible');
-    render(); searchInput.focus();
-  }
-  searchClear.addEventListener('click', doClearSearch);
-  document.getElementById('clearBarBtn').addEventListener('click', doClearSearch);
-
-  /* ─── EXPLORE BUTTON ─── */
-  document.getElementById('exploreBtn').addEventListener('click', function () {
-    const menuEl = document.getElementById('menuSection');
-    const navH   = document.querySelector('.cat-wrap').offsetHeight;
-    const top    = menuEl.getBoundingClientRect().top + window.scrollY - navH - 10;
-    window.scrollTo({ top: top, behavior: 'smooth' });
-  });
-
-  /* ─── PROMO CTA ─── */
-  document.getElementById('promoCta').addEventListener('click', function () {
-    var _promoItem = items.find(function(i){ return i.id === 999; });
-    if (_promoItem && isItemOut(_promoItem)) {
-      alert('Sorry, this deal is currently unavailable. Please check back soon!');
-      return;
-    }
-    addToCart(999); /* Promo bundle: Jollof Rice + Chicken */
-    openCart();
-  });
-
-  /* ── FEATURED DEAL CARD PRICES ──────────────────────────────
-     The card price must stay in sync with the cart at all times.
-     (Audit finding #5.) */
-  (function () {
-    /* Both prices are editable from admin.html (Firebase menu_prices):
-         item 87  = Jollof Rice + Chicken (normal menu price)
-         item 999 = the deal price charged by the "Order Now" button
-       If no deal price has been saved, the deal simply matches item 87. */
-    var DEFAULT_ORIG  = 5600; // fallback Jollof Rice + Chicken price
-    var DEFAULT_PROMO = 5600; // fallback deal price (no discount until one is saved)
-
-    /* Read a price that Firebase has already delivered, if any */
-    function livePrice(id) {
-      var row = window.__sbPrices && window.__sbPrices.find(function (r) { return r.item_id === id; });
-      return (row && typeof row.price === 'number') ? row.price : null;
-    }
-
-    function applyPromoPrice(ORIG, DEAL) {
-      if (typeof DEAL !== 'number' || DEAL <= 0) DEAL = ORIG;
-      var isDiscount = DEAL < ORIG;
-      var savings    = ORIG - DEAL;
-      var pct        = isDiscount ? Math.round((savings / ORIG) * 100) : 0;
-
-      var priceMain  = document.getElementById('promoPriceMain');
-      var priceWas   = document.getElementById('promoPriceWas');
-      var priceLabel = document.getElementById('promoPriceLabel');
-      var ctaPrice   = document.getElementById('promoCTAPrice');
-
-      if (priceMain)  priceMain.textContent = '₦' + DEAL.toLocaleString();
-      if (priceWas) {
-        priceWas.textContent   = '₦' + ORIG.toLocaleString();
-        priceWas.style.display = isDiscount ? 'inline' : 'none';
-      }
-      if (priceLabel) {
-        priceLabel.textContent = isDiscount
-          ? pct + '% Off — Save ₦' + savings.toLocaleString()
-          : 'Deal price';
-      }
-      if (ctaPrice) {
-        ctaPrice.innerHTML = isDiscount
-          ? '<s style="color:#c8b89a;font-weight:600;font-size:0.85em;">₦' + ORIG.toLocaleString() + '</s>&nbsp;₦' + DEAL.toLocaleString()
-          : '₦' + DEAL.toLocaleString();
-      }
-
-      /* Keep the cart in sync with what is displayed */
-      var menu = window.__menuItems || [];
-      var origItem = menu.find(function (i) { return i.id === 87; });
-      if (origItem) origItem.price = ORIG;
-      var dealItem = menu.find(function (i) { return i.id === 999; });
-      if (dealItem) dealItem.price = DEAL;
-    }
-
-    /* Recompute whenever prices arrive from Firebase */
-    window.__refreshPromoPrice = function () {
-      var menu  = window.__menuItems || [];
-      var oItem = menu.find(function (i) { return i.id === 87; });
-      var dItem = menu.find(function (i) { return i.id === 999; });
-      var ORIG  = livePrice(87)  || (oItem ? oItem.price : DEFAULT_ORIG);
-      var DEAL  = livePrice(999) || (dItem ? dItem.price : DEFAULT_PROMO);
-      applyPromoPrice(ORIG, DEAL);
-    };
-
-    window.__refreshPromoPrice();
-    /* Prices may still be in flight — check again shortly */
-    setTimeout(function () { if (typeof window.__refreshPromoPrice === 'function') window.__refreshPromoPrice(); }, 1500);
-  })();
-
-/* ─── CUSTOMER REVIEWS DATA ─── */
-const reviews = [
-  {
-    name: "Chidinma Okoro",
-    location: "Garki, Abuja",
-    text: "The Jollof Rice + Chicken is actually better than what my mum cooks 😂 Portion is very generous and delivery was fast!",
-    rating: 5,
-    avatar: "👩🏽‍🍳"
-  },
-  {
-    name: "Emmanuel Adebayo",
-    location: "Maitama, Abuja",
-    text: "Ordered Seafood Okro and Fisherman Soup for family dinner. Everything was fresh, well packaged and very delicious.",
-    rating: 5,
-    avatar: "🧔🏾"
-  },
-  {
-    name: "Aisha Mohammed",
-    location: "Wuse II, Abuja",
-    text: "Their Catfish Pepper Soup is my weakness. I've ordered it more than 6 times this month. Always consistent!",
-    rating: 5,
-    avatar: "👩🏾"
-  },
-  {
-    name: "David Okafor",
-    location: "Asokoro, Abuja",
-    text: "Jumbo Shawarma and Chinese Fried Rice combo is fire! Payment was smooth and food arrived hot.",
-    rating: 5,
-    avatar: "👨🏾‍💼"
-  }
-];
-
-/* Render Reviews Function */
-function renderReviews() {
-  const grid = document.getElementById('reviewsGrid');
-  if (!grid) return;
-
-  grid.innerHTML = reviews.map(r => `
-    <div class="review-card">
-      <div class="stars">${'★'.repeat(r.rating)}</div>
-      <div class="review-text">${r.text}</div>
-      <div class="review-author">
-        <div class="review-avatar">${r.avatar}</div>
-        <div class="review-info">
-          <h4>${r.name}</h4>
-          <p>${r.location}</p>
-        </div>
-      </div>
-    </div>
-  `).join('');
-}
-  /* ─── INIT ─── */
-  /* find all leftover "font-family: 'Cormorant'" fallbacks etc. */
-  render();
-updateCartUI();
-renderReviews();        // ← Add this line
-
-  /* Schedule renders through rAF so typing in search and rapid clicks
-     never queue more than one full-grid rebuild per frame. */
-  (function(){
-    var queued=false;
-    window.__renderMenu = function(){
-      if(queued) return; queued=true;
-      requestAnimationFrame(function(){ queued=false; render(); });
-    };
-  })();
-</script>
+</script> <!-- menu, cart and checkout engine (external so the HTML parses faster) -->
+<script src="app.js"></script>
 <script>
 if ('serviceWorker' in navigator) { navigator.serviceWorker.register('/sw.js'); }
 

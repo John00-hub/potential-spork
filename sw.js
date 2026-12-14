@@ -27,13 +27,15 @@ const CACHE_PREFIX  = 'timeout';    /* only ever delete caches we own */
 /* ─── Core shell: cached on install ─── */
 const PRECACHE_ASSETS = [
   '/',
+  '/app.js',
   '/main.js',
-  '/redesign.css',
   '/redesign.js',
   '/manifest.json',
   '/icon-192.png',
   '/icon-512.png',
   '/icon-180.png',
+  '/fonts/Outfit-latin.woff2',
+  '/fonts/Cormorant-latin.woff2',
   /* key menu images — the dishes that render before the fold */
   '/images/logo.webp',
   '/images/jollof-chicken.webp',
