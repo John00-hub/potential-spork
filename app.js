@@ -161,9 +161,9 @@
       img:'images/chicken-beef-burger-with-fries-regular.webp' },
     { id:102, cat:'burger', name:'Chicken/Beef Burger with Fries (Large)', price:5500, desc:'Burger with large size french fries.',                                  rating:9.1,
       img:'images/chicken-beef-burger-with-fries-large.webp' },
-    { id:103, cat:'burger', name:'Regular Shawarma (Beef/Chicken/Goat)', price:3700, desc:'Regular-sized shawarma.',                                                 rating:8.9,
+    { id:103, cat:'burger', name:'Regular Shawarma (Beef/Chicken)', price:3700, desc:'Regular-sized shawarma.',                                                 rating:8.9,
       img:'images/regular-shawarma.webp' },
-    { id:104, cat:'burger', name:'Jumbo Shawarma (Beef/Chicken/Goat)', price:4800, desc:'Jumbo-sized shawarma.',                                                     rating:9.2,
+    { id:104, cat:'burger', name:'Jumbo Shawarma (Beef/Chicken)', price:4800, desc:'Jumbo-sized shawarma.',                                                     rating:9.2,
       img:'images/jumbo-shawarma.webp' },
     { id:105, cat:'burger', name:'Extra Sausage',                    price:800,  desc:'Add extra sausage to your order.',                                             rating:8.5,
       img:'images/extra-sausage.webp' },
@@ -332,14 +332,14 @@
   let cart = {};
 
   /* ─── ITEM OPTIONS (Customize) ───
-     Dishes whose name carries a slash-choice ("Beef/Chicken/Goat") get an
+     Dishes whose name carries a slash-choice ("Beef/Chicken") get an
      inline option panel instead of a plain Add button. Every choice here is
      PRICE-NEUTRAL: the menu charges one price for all fillings, so the
      server-side pricing contract (price from menu_items by id) is untouched.
      `base` is the clean cart/order label with the choice removed. */
   const ITEM_OPTIONS = {
-    103: { base: 'Regular Shawarma',               ask: 'Choose your filling', choices: ['Beef', 'Chicken', 'Goat'], toggles: ['No Sausage', 'Extra Spicy'] },
-    104: { base: 'Jumbo Shawarma',                 ask: 'Choose your filling', choices: ['Beef', 'Chicken', 'Goat'], toggles: ['No Sausage', 'Extra Spicy'] },
+    103: { base: 'Regular Shawarma',               ask: 'Choose your filling', choices: ['Beef', 'Chicken'], toggles: ['Garlic', 'No Sausage', 'Extra Spicy'] },
+    104: { base: 'Jumbo Shawarma',                 ask: 'Choose your filling', choices: ['Beef', 'Chicken'], toggles: ['Garlic', 'No Sausage', 'Extra Spicy'] },
     100: { base: 'Burger without French Fries',    ask: 'Chicken or beef?',    choices: ['Chicken', 'Beef'] },
     101: { base: 'Burger with Fries (Regular)',    ask: 'Chicken or beef?',    choices: ['Chicken', 'Beef'] },
     102: { base: 'Burger with Fries (Large)',      ask: 'Chicken or beef?',    choices: ['Chicken', 'Beef'] },

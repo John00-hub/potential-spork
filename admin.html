@@ -1194,8 +1194,8 @@ const MENU_ITEMS = [
   {id:100, cat:'burger', name:'Chicken/Beef Burger without French Fries', price:3000},
   {id:101, cat:'burger', name:'Chicken/Beef Burger with Fries (Regular)', price:4300},
   {id:102, cat:'burger', name:'Chicken/Beef Burger with Fries (Large)', price:5500},
-  {id:103, cat:'burger', name:'Regular Shawarma (Beef/Chicken/Goat)', price:3700},
-  {id:104, cat:'burger', name:'Jumbo Shawarma (Beef/Chicken/Goat)', price:4800},
+  {id:103, cat:'burger', name:'Regular Shawarma (Beef/Chicken)', price:3700},
+  {id:104, cat:'burger', name:'Jumbo Shawarma (Beef/Chicken)', price:4800},
   {id:105, cat:'burger', name:'Extra Sausage', price:800},
   {id:106, cat:'burger', name:'Extra Burger Patty', price:1600},
 
@@ -1871,7 +1871,7 @@ document.getElementById('promoPriceInput').addEventListener('keydown', e => {
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
-      navigator.serviceWorker.register('sw.js?v=15', { updateViaCache: 'none' })
+      navigator.serviceWorker.register('sw.js?v=16', { updateViaCache: 'none' })
         .then(reg => console.log('SW registered:', reg.scope))
         .catch(err => console.log('SW error:', err));
     });
