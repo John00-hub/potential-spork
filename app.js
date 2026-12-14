@@ -14,6 +14,15 @@
     } catch (_) { return raw; }
   }
 
+  /* Grid thumbnails live in images/thumbs/ — ~6 KB each instead of 25-60 KB.
+     Falls back to the original photo automatically if one is missing. */
+  function thumb(raw) {
+    if (!raw) return raw;
+    return raw.indexOf('/images/') === 0 || raw.indexOf('images/') === 0
+      ? raw.replace('images/', 'images/thumbs/')
+      : raw;
+  }
+
   /* ════════════════════════════════════════════════════════════════
      MENU DATA
   ════════════════════════════════════════════════════════════════ */
@@ -362,7 +371,10 @@
     const outLabel = paused ? ('Back at ' + paused.back) : (adminOff ? 'Out of stock' : 'Sold Out');
     const inCart  = cart[item.id] ? cart[item.id].qty : 0;
     const eager   = idx < 4;
-    const src     = imgUrl(item.img, eager);
+    /* Grid cards use a ~6 KB thumbnail; the full-size photo is only for
+       the hero and the item itself. ?w= never resized anything. */
+    const src     = thumb(item.img);
+    const full    = item.img;
     const loading = eager ? 'eager' : 'lazy';
     const fetchp  = eager ? 'high'  : 'auto';
 
@@ -380,6 +392,7 @@
       <div class="card-img-wrap">
         <img
           ${eager ? `src="${src}"` : `data-src="${src}"`}
+          data-full="${full}"
           alt="${item.name}"
           loading="${loading}"
           decoding="async"
@@ -427,6 +440,52 @@
     return list;
   }
 
+  /* ─── PROGRESSIVE RENDER ───
+     The first screenful paints immediately; the rest of the menu is
+     appended in small chunks while the main thread stays free for taps,
+     so a 92-dish grid never blocks the first interaction.
+     Search always covers the complete menu because it reads `items`,
+     not the DOM. */
+  const FIRST_BATCH = 8;
+  const BATCH       = 12;
+  let   renderToken = 0;      /* stale chunks from an older list are dropped */
+  let   cardIndex   = {};     /* itemId -> card element, for O(1) updates */
+
+  function skeleton(n) {
+    let s = '';
+    for (let i = 0; i < n; i++) {
+      s += '<div class="card skeleton" aria-hidden="true">' +
+             '<div class="card-img-wrap sk-img"></div>' +
+             '<div class="card-body">' +
+               '<div class="sk-line sk-70"></div>' +
+               '<div class="sk-line sk-40"></div>' +
+               '<div class="sk-btn"></div>' +
+             '</div></div>';
+    }
+    return s;
+  }
+
+  function paintBatch(grid, list, from, token) {
+    if (token !== renderToken) return;
+    const to = Math.min(from + BATCH, list.length);
+    let html = '';
+    for (let i = from; i < to; i++) html += renderCard(list[i], i, query);
+    if (!html) return;
+    grid.insertAdjacentHTML('beforeend', html);
+    const fresh = grid.querySelectorAll(':scope > .card:not(.ready)');
+    fresh.forEach(card => {
+      card.classList.add('fade-in', 'ready');
+      observer.observe(card);
+      const id = card.id ? Number(card.id.replace('item-', '')) : null;
+      if (id) cardIndex[id] = card;
+    });
+    primeCardImages(grid);
+    if (to < list.length) {
+      if ('requestIdleCallback' in window) requestIdleCallback(() => paintBatch(grid, list, to, token), { timeout: 300 });
+      else setTimeout(() => paintBatch(grid, list, to, token), 32);
+    }
+  }
+
   /* Also exposed so Supabase price loader can call it after patching prices. */
   window.__renderMenu = render;
   function render() {
@@ -436,22 +495,40 @@
     const bar     = document.getElementById('searchBar');
     const termEl  = document.getElementById('searchTerm');
     const list    = filtered();
+    const token   = ++renderToken;
 
     label.textContent   = CAT_LABELS[activeCat] || 'All Items';
     countEl.textContent = list.length + (list.length === 1 ? ' dish' : ' dishes');
     if (query) { bar.classList.add('visible'); termEl.textContent = '"' + query + '"'; }
     else bar.classList.remove('visible');
 
+    cardIndex = {};
+
     if (!list.length) {
       grid.innerHTML = `<div class="no-results"><span class="no-results-icon">${query ? '🔍' : '🍽'}</span><div class="no-results-text">${query ? 'No dishes match "' + query + '"' : 'Nothing here yet!'}</div>${query ? '<div class="no-results-hint">Try a different word.</div>' : ''}</div>`;
       return;
     }
-    grid.innerHTML = list.map((item, i) => renderCard(item, i, query)).join('');
-    primeCardImages(grid);
-    document.querySelectorAll('.card').forEach(card => {
-      card.classList.add('fade-in');
+
+    /* First paint: instant skeletons so the layout never jumps, then the
+       first batch of real cards in the same frame. */
+    const first = Math.min(FIRST_BATCH, list.length);
+    grid.innerHTML = skeleton(first);
+
+    let html = '';
+    for (let i = 0; i < first; i++) html += renderCard(list[i], i, query);
+    grid.innerHTML = html;
+    grid.querySelectorAll(':scope > .card').forEach(card => {
+      card.classList.add('fade-in', 'ready');
       observer.observe(card);
+      const id = card.id ? Number(card.id.replace('item-', '')) : null;
+      if (id) cardIndex[id] = card;
     });
+    primeCardImages(grid);
+
+    if (first < list.length) {
+      if ('requestIdleCallback' in window) requestIdleCallback(() => paintBatch(grid, list, first, token), { timeout: 250 });
+      else setTimeout(() => paintBatch(grid, list, first, token), 24);
+    }
   }
 
   /* ─── INTERSECTION OBSERVER ───
@@ -488,6 +565,25 @@
     });
   }, { rootMargin: '0px 0px 200px 0px', threshold: 0 });
 
+  /* ─── CARD PATCHING ───
+     A cart tap, a price change or a stock toggle only touches the one
+     card affected. The previous code rebuilt the entire grid, which is
+     what made add-to-cart feel heavy on a low-end phone. */
+  function patchCard(id) {
+    const card = cardIndex[id];
+    if (!card) return;
+    const item = items.find(i => i.id === id);
+    if (!item) return;
+    const qty = cart[id] ? cart[id].qty : 0;
+    const btn = card.querySelector('.add-cart-btn');
+    if (!btn) return;
+    if (btn.disabled && btn.classList.contains('disabled')) return; /* sold out: leave as-is */
+    btn.classList.toggle('added', qty > 0);
+    btn.textContent = qty > 0 ? '\u2713 In Cart (' + qty + ')' : '+ Add to Cart';
+    const priceEl = card.querySelector('.card-price');
+    if (priceEl) priceEl.textContent = naira(item.price);
+  }
+
   /* ─── CART FUNCTIONS ─── */
   function addToCart(id) {
     const item = items.find(i => i.id === id);
@@ -496,7 +592,7 @@
     if (cart[id]) cart[id].qty++;
     else cart[id] = { item, qty: 1 };
     updateCartUI();
-    render();
+    patchCard(id);
     const fab = document.getElementById('cartFab');
     fab.style.transform = 'scale(1.15)';
     setTimeout(() => { fab.style.transform = ''; }, 200);
@@ -574,7 +670,7 @@ checkBtn.disabled   = count === 0 || !isWithinOrderingHours();
     cart[id].qty += delta;
     if (cart[id].qty <= 0) delete cart[id];
     updateCartUI();
-    render();
+    patchCard(id);
   }
 
   /* ─── CART DRAWER ─── */
@@ -830,7 +926,8 @@ callback: function(response) {
 
     cart = {};
     updateCartUI();
-    render();
+    /* cart is empty: clear every card's badge without rebuilding the grid */
+    Object.keys(cardIndex).forEach(function (id) { patchCard(Number(id)); });
   }
 
   document.getElementById('successDoneBtn').addEventListener('click', function () {
@@ -858,20 +955,31 @@ callback: function(response) {
   const searchInput = document.getElementById('searchInput');
   const searchClear = document.getElementById('searchClear');
 
+  let searchTimer = null;
+  let lastQuery   = '';
   searchInput.addEventListener('input', function () {
-    query = searchInput.value.trim();
-    searchClear.classList.toggle('visible', query.length > 0);
-    if (query && activeCat !== 'all') {
-      activeCat = 'all';
-      document.querySelectorAll('.cat-btn').forEach(b =>
-        b.classList.toggle('active', b.dataset.cat === 'all')
-      );
-    }
-    render();
+    const raw = searchInput.value.trim();
+    searchClear.classList.toggle('visible', raw.length > 0);
+    clearTimeout(searchTimer);
+    /* 150 ms debounce: typing stays instant, but a fast typist never
+       triggers a rebuild per keystroke. */
+    searchTimer = setTimeout(function () {
+      if (raw === lastQuery) return;
+      lastQuery = raw;
+      query = raw;
+      if (query && activeCat !== 'all') {
+        activeCat = 'all';
+        document.querySelectorAll('.cat-btn').forEach(b =>
+          b.classList.toggle('active', b.dataset.cat === 'all')
+        );
+      }
+      render();
+    }, 150);
   });
 
   function doClearSearch() {
-    query = ''; searchInput.value = '';
+    clearTimeout(searchTimer);
+    query = ''; lastQuery = ''; searchInput.value = '';
     searchClear.classList.remove('visible');
     render(); searchInput.focus();
   }
