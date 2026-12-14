@@ -1,5 +1,5 @@
 /* ===================================================
-   Timeout Restaurant — Service Worker  v14
+   Timeout Restaurant — Service Worker  v15
    Scope: /
    Strategy:
      • Pages / navigations  →  Network-first, cached shell when the
@@ -8,6 +8,13 @@
                                given file name) + background refresh
      • Other static assets  →  Cache-first (main.js, redesign.*, fonts)
      • API / Paystack / FB  →  Network-only (never cache)
+   v15 changes (2G pass):
+     • Precache shrinks from ~465 KB to ~90 KB. Install used to download
+       ten full-size dish photos; it now caches only the shell: page, app.js,
+       redesign.js, tiny font subsets and the phone-sized hero photo. Dish
+       thumbnails (~6 KB each) are cached at runtime as they are seen.
+     • Font files swapped for glyph-subsets (outfit-sub, cormorant-sub,
+       cormorant-naira).
    v14 changes:
      • app.js is now requested with a version query (app.js?v=YYYYMMDD).
        Old workers served app.js cache-first, so returning visitors kept
@@ -35,34 +42,29 @@
      • Bigger primary caches for the menu photography.
 =================================================== */
 
-const CACHE_NAME    = 'timeout-v14';
-const SHELL_CACHE   = 'timeout-shell-v14';
-const RUNTIME_CACHE = 'timeout-images-v14';
+const CACHE_NAME    = 'timeout-v15';
+const SHELL_CACHE   = 'timeout-shell-v15';
+const RUNTIME_CACHE = 'timeout-images-v15';
 const CACHE_PREFIX  = 'timeout';    /* only ever delete caches we own */
 
 /* ─── Core shell: cached on install ─── */
 const PRECACHE_ASSETS = [
   '/',
-  '/app.js?v=20261214',
-  '/main.js',
+  '/app.js?v=20261215',
   '/redesign.js',
   '/manifest.json',
   '/icon-192.png',
   '/icon-512.png',
   '/icon-180.png',
-  '/fonts/Outfit-latin.woff2',
-  '/fonts/Cormorant-latin.woff2',
-  /* key menu images — the dishes that render before the fold */
-  '/images/logo.webp',
-  '/images/jollof-chicken.webp',
-  '/images/jollof-rice.webp',
-  '/images/fried-rice.webp',
-  '/images/chinese-fried-rice.webp',
-  '/images/basmati-white-rice.webp',
-  '/images/coconut-basmati-rice.webp',
-  '/images/ogbono.webp',
-  '/images/egusi.webp',
-  '/images/okro.webp'
+  /* glyph-subset fonts (20 KB each) */
+  '/fonts/outfit-sub.woff2',
+  '/fonts/cormorant-sub.woff2',
+  '/fonts/cormorant-naira.woff2',
+  '/fonts/outfit-naira.woff2',
+  /* the one photo on the first screen — phone-sized (41 KB).
+     Everything else is cached at runtime as the visitor scrolls to it. */
+  '/images/jollof-chicken-480.webp',
+  '/images/backdrop.webp'
 ];
 
 /* ─── Never cache these origins / paths ─── */
