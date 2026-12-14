@@ -1,5 +1,5 @@
 /* ===================================================
-   Timeout Restaurant — Service Worker  v12
+   Timeout Restaurant — Service Worker  v13
    Scope: /
    Strategy:
      • Pages / navigations  →  Network-first, cached shell when the
@@ -8,6 +8,9 @@
                                given file name) + background refresh
      • Other static assets  →  Cache-first (main.js, redesign.*, fonts)
      • API / Paystack / FB  →  Network-only (never cache)
+   v13 changes:
+     • Customize panels, Extras strip and Clear Cart added to the menu
+       (app.js + index.html) — bump so returning visitors pick them up.
    v11 changes:
      • /index.html is served with a 307 redirect, so pre-caching it
        failed silently and returning visitors waited for a full
@@ -19,9 +22,9 @@
      • Bigger primary caches for the menu photography.
 =================================================== */
 
-const CACHE_NAME    = 'timeout-v12';
-const SHELL_CACHE   = 'timeout-shell-v12';
-const RUNTIME_CACHE = 'timeout-images-v12';
+const CACHE_NAME    = 'timeout-v13';
+const SHELL_CACHE   = 'timeout-shell-v13';
+const RUNTIME_CACHE = 'timeout-images-v13';
 const CACHE_PREFIX  = 'timeout';    /* only ever delete caches we own */
 
 /* ─── Core shell: cached on install ─── */
