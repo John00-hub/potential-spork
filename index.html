@@ -6,28 +6,28 @@
 <meta property="og:image:type" content="image/jpeg" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" /> <meta property="og:image:alt" content="Smoky jollof rice and chicken at Time Out Restaurant, Garki 2 Abuja" /> <meta name="twitter:card" content="summary_large_image" /> <meta name="twitter:title" content="Time Out Restaurant Abuja, Good Food. Great Moments." /> <meta name="twitter:description" content="Smoky jollof, Nigerian soups, grills & shawarma in Garki 2, Abuja. Order online, WhatsApp or get directions." /> <meta name="twitter:image" content="https://timeout.com.ng/images/share-timeout.jpg" />
-<meta name="twitter:image:alt" content="Smoky jollof rice and chicken at Time Out Restaurant, Garki 2 Abuja" /> <meta name="keywords" content="restaurant Garki Abuja, best jollof Abuja, Nigerian food Abuja, shawarma Abuja, pepper soup Abuja, food delivery Garki, restaurant near me Abuja" /> <link rel="canonical" href="https://timeout.com.ng/" /> <link rel="preload" as="image" href="images/jollof-chicken.webp" fetchpriority="high" />
-<link rel="preload" as="image" href="images/logo.webp" fetchpriority="high" />
-<link rel="preload" as="image" href="images/jollof-rice.webp" fetchpriority="high" />
-<link rel="preload" as="image" href="images/fried-rice.webp" fetchpriority="high" /> <!-- Preconnect: critical origins --> <link rel="preconnect" href="https://images.unsplash.com"> <link rel="preconnect" href="https://js.paystack.co"> <link rel="preconnect" href="https://www.gstatic.com"> <!-- Fonts: display=swap prevents render-blocking FOIT --> <link rel="preconnect" href="https://connect.facebook.net">
-<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<!-- Fonts, self hosted: same two families and the same weights the page draws,
-     so there are no Google round trips and no flash of fallback type. -->
-<link rel="preload" href="fonts/Outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/Cormorant-latin.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="twitter:image:alt" content="Smoky jollof rice and chicken at Time Out Restaurant, Garki 2 Abuja" /> <meta name="keywords" content="restaurant Garki Abuja, best jollof Abuja, Nigerian food Abuja, shawarma Abuja, pepper soup Abuja, food delivery Garki, restaurant near me Abuja" /> <link rel="canonical" href="https://timeout.com.ng/" />
+<!-- 2G: one preload only — the phone-sized hero photo that is already on the
+     first screen. The old logo/jollof-rice/fried-rice preloads were 134 KB of
+     images that are not visible until the visitor scrolls (or never). -->
+<link rel="preload" as="image" href="images/jollof-chicken-480.webp" fetchpriority="high" />
+<!-- Preconnect only where a connection is actually opened early: Paystack at
+     checkout. gstatic (Firebase) is loaded lazily after idle; the old unsplash
+     and jsdelivr preconnects were dead weight — nothing uses those hosts. -->
 <style>
-  @font-face{font-family:"Outfit";font-style:normal;font-weight:300 600;font-display:swap;
-    src:url("fonts/Outfit-latin.woff2") format("woff2");
-    unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
-  @font-face{font-family:"Outfit";font-style:normal;font-weight:300 600;font-display:swap;
-    src:url("fonts/Outfit-latin-ext.woff2") format("woff2");
-    unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}
-  @font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:600 700;font-display:swap;
-    src:url("fonts/Cormorant-latin.woff2") format("woff2");
-    unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
-  @font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:600 700;font-display:swap;
-    src:url("fonts/Cormorant-latin-ext.woff2") format("woff2");
-    unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+  /* 2G: the fonts are subset to the glyphs this site actually draws
+     (ASCII + " · ¼ é ë – — • … ← → ↓ − ₦") — 20 KB each instead of 33-38 KB.
+     The ₦ sign is pulled from a separate 1-glyph file for each family. */
+  @font-face{font-family:"Outfit";font-style:normal;font-weight:100 900;font-display:swap;
+    src:url("fonts/outfit-sub.woff2") format("woff2");}
+  @font-face{font-family:"Outfit";font-style:normal;font-weight:100 900;font-display:swap;
+    src:url("fonts/outfit-naira.woff2") format("woff2");
+    unicode-range:U+20A6;}
+  @font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:300 700;font-display:swap;
+    src:url("fonts/cormorant-sub.woff2") format("woff2");}
+  @font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:300 700;font-display:swap;
+    src:url("fonts/cormorant-naira.woff2") format("woff2");
+    unicode-range:U+20A6;}
 /* ── PERF: skeleton cards while the menu fills in ── */
     .card.skeleton { pointer-events: none; }
     .card.skeleton .sk-img { background: linear-gradient(100deg, rgba(255,255,255,.04) 30%, rgba(255,255,255,.09) 50%, rgba(255,255,255,.04) 70%); background-size: 200% 100%; animation: skShimmer 1.4s ease-in-out infinite; }
@@ -43,9 +43,78 @@
        FIREBASE — real-time price sync + site pause/resume
        Prices & pause state set in admin.html apply instantly
        to every customer without a page refresh.
-  ════════════════════════════════════════════════════════ --> <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js" defer></script> <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js" defer></script> <script>
-/* Firebase SDKs are deferred (they load after parsing). Init on DOMContentLoaded. */
+  ════════════════════════════════════════════════════════ --> <script>
+/* Firebase powers live price edits, pause/resume and the admin "disable item"
+   toggle. The SDK is ~57 KB — on phones that blocked the menu for seconds, so
+   it is no longer in the HTML: it is injected after the page has painted.
+   If it never loads (offline, blocked), the site keeps working with the
+   built-in menu prices. */
+window.__firebaseReady = function (cb) {
+  if (window.__fbInitDone) { cb(); return; }
+  window.__fbQueue = window.__fbQueue || [];
+  window.__fbQueue.push(cb);
+  if (window.__fbStarting) return;
+  window.__fbStarting = true;
+
+  function boot() {
+    var s1 = document.createElement('script');
+    s1.src = 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js';
+    s1.async = true;
+    s1.onload = function () {
+      var s2 = document.createElement('script');
+      s2.src = 'https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js';
+      s2.async = true;
+      s2.onload = function () {
+        try {
+          /* Same config as admin.html */
+          var firebaseConfig = {
+            apiKey:            "AIzaSyAcEpZxA95IzaVpj5YpsdrkBmT3v6sJuMo",
+            authDomain:        "olamide-3fb18.firebaseapp.com",
+            databaseURL:       "https://olamide-3fb18-default-rtdb.firebaseio.com",
+            projectId:         "olamide-3fb18",
+            storageBucket:     "olamide-3fb18.firebasestorage.app",
+            messagingSenderId: "496751820578",
+            appId:             "1:496751820578:web:5e0e5a7e26dedccade2f7b",
+            measurementId:     "G-L01NFW0GV3"
+          };
+          if (typeof firebase !== 'undefined' && !firebase.apps.length) firebase.initializeApp(firebaseConfig);
+          window.__fbInitDone = true;
+          (window.__fbQueue || []).forEach(function (fn) { try { fn(); } catch (e) {} });
+          window.__fbQueue = [];
+        } catch (e) {}
+      };
+      s2.onerror = function () {};
+      document.head.appendChild(s2);
+    };
+    s1.onerror = function () {};
+    document.head.appendChild(s1);
+  }
+
+  /* When to fetch: fast links → as soon as the browser is idle after load;
+     slow links (2G/3G/Save-Data) → only when the visitor starts interacting
+     (or 12 s after load, whichever comes first), so it never competes with
+     the menu images. */
+  var c = navigator.connection || {};
+  var slow = (c.saveData === true) || /(^|-)2g$/.test(c.effectiveType || '') || c.effectiveType === 'slow-2g';
+  function schedule() {
+    if (slow) {
+      var fired = false;
+      function go() { if (fired) return; fired = true; boot(); }
+      ['pointerdown', 'keydown', 'touchstart', 'scroll'].forEach(function (ev) {
+        window.addEventListener(ev, go, { once: true, passive: true });
+      });
+      setTimeout(go, 12000);
+    } else {
+      if ('requestIdleCallback' in window) requestIdleCallback(boot, { timeout: 3000 });
+      else setTimeout(boot, 1200);
+    }
+  }
+  if (document.readyState === 'complete') schedule();
+  else window.addEventListener('load', schedule, { once: true });
+};
+</script> <script>
 document.addEventListener('DOMContentLoaded', function(){
+window.__firebaseReady(function () {
 if (typeof firebase === 'undefined') return;   /* blocked or offline: page works without live prices */
 
     /* Same config as admin.html */
@@ -127,6 +196,7 @@ if (typeof firebase === 'undefined') return;   /* blocked or offline: page works
     });
   
 });
+});
 </script> <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -158,7 +228,7 @@ if (typeof firebase === 'undefined') return;   /* blocked or offline: page works
       min-height: 100vh;
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
-      background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.8)), url('./images/jollof-chicken.webp');
+      background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.8)), url('./images/backdrop.webp');
       background-size: cover;
       background-position: center;
       background-repeat: no-repeat;
@@ -170,7 +240,7 @@ if (typeof firebase === 'undefined') return;   /* blocked or offline: page works
       position: fixed;
       top: 0; left: 0;
       width: 100vw; height: 100vh;
-      background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.85)), url('https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=800&q=60&auto=format&fit=crop');
+      background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.85)), url('./images/backdrop.webp');
       background-size: cover;
       background-position: center;
       z-index: -1;
@@ -973,7 +1043,7 @@ src="https://www.facebook.com/tr?id=975805464852992&ev=PageView&noscript=1"
 body.page-home:not(.light-mode)::before {
   background-image:
     linear-gradient(rgba(4, 4, 3, 0.74), rgba(4, 4, 3, 0.9)),
-    url('./images/jollof-chicken.webp') !important;
+    url('./images/backdrop.webp') !important;
 }
 
 /* ═══════════════ HERO — "Good food. Great moments." ═══════════════ */
@@ -1567,8 +1637,10 @@ body.light-mode .faq-item p { color: #5c574a; }
   }
   </script>
 <script>
-/* Load analytics only after the page is usable: first tap/scroll or 2.5s,
-   whichever comes first. Stubs are already defined inline, so no data is lost. */
+/* Load analytics only after the page is usable.
+   Fast connections: first tap/scroll or 2.5 s. Slow connections (2G/3G or
+   Save-Data): wait for the page to go idle, and never compete with the menu
+   images — the stubs queue everything, so nothing is lost. */
 (function(){
   var done=false;
   function fire(){
@@ -1578,6 +1650,19 @@ body.light-mode .faq-item p { color: #5c574a; }
       real.async=true; real.src=s.getAttribute('data-src');
       s.parentNode.replaceChild(real,s);
     });
+  }
+  var c = navigator.connection || {};
+  var slow = (c.saveData === true) || /(^|-)2g$/.test(c.effectiveType || '') || c.effectiveType === 'slow-2g' || c.effectiveType === '3g';
+  if (slow) {
+    /* 2G: only when the browser is fully idle after load (or on first order tap) */
+    window.addEventListener('load', function(){
+      if ('requestIdleCallback' in window) requestIdleCallback(fire, {timeout: 12000});
+      else setTimeout(fire, 6000);
+    }, {once:true});
+    ['pointerdown'].forEach(function(ev){
+      window.addEventListener(ev, function(){ setTimeout(fire, 1200); }, {once:true, passive:true});
+    });
+    return;
   }
   ['pointerdown','keydown','scroll','touchstart'].forEach(function(ev){
     window.addEventListener(ev, fire, {once:true, passive:true});
@@ -1643,7 +1728,7 @@ body.light-mode .faq-item p { color: #5c574a; }
         from { opacity:0; transform:scale(0.88) translateY(20px); }
         to   { opacity:1; transform:scale(1) translateY(0); }
       }
-    </style> <!-- Logo --> <div style="width:80px;height:80px;border-radius:20px;background:#1e1e16;border:2px solid rgba(201,168,76,0.3);display:flex;align-items:center;justify-content:center;margin:0 auto 20px;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,0.5),0 0 20px rgba(201,168,76,0.15);"> <img src="images/logo.webp" alt="Time Out Restaurant logo" width="64" height="64" style="width:64px;height:64px;object-fit:contain;"> </div> <!-- Heading --> <div style="font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:700;color:#ede8de;margin-bottom:6px;line-height:1.1;">Install Timeout App</div> <div style="font-size:13px;color:#615d52;margin-bottom:24px;font-weight:300;">Get the full experience on your phone</div> <!-- Benefits --> <div style="background:rgba(201,168,76,0.055);border:1px solid rgba(201,168,76,0.12);border-radius:14px;padding:16px;margin-bottom:24px;text-align:left;"> <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;"> <span style="font-size:18px;">⚡</span> <div> <div style="font-size:13px;font-weight:600;color:#ede8de;">Order in seconds</div> <div style="font-size:11.5px;color:#615d52;margin-top:1px;">No browser, straight to the menu</div> </div> </div> <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;"> <span style="font-size:18px;">📶</span> <div> <div style="font-size:13px;font-weight:600;color:#ede8de;">Works offline too</div> <div style="font-size:11.5px;color:#615d52;margin-top:1px;">Browse the menu without internet</div> </div> </div> <div style="display:flex;align-items:center;gap:10px;"> <span style="font-size:18px;">🏠</span> <div> <div style="font-size:13px;font-weight:600;color:#ede8de;">Lives on your home screen</div> <div style="font-size:11.5px;color:#615d52;margin-top:1px;">Like a real app, no App Store needed</div> </div> </div> </div> <!-- Buttons --> <button id="installBtn" style="
+    </style> <!-- Logo --> <div style="width:80px;height:80px;border-radius:20px;background:#1e1e16;border:2px solid rgba(201,168,76,0.3);display:flex;align-items:center;justify-content:center;margin:0 auto 20px;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,0.5),0 0 20px rgba(201,168,76,0.15);"> <img src="images/logo.webp" alt="Time Out Restaurant logo" width="64" height="64" loading="lazy" decoding="async" style="width:64px;height:64px;object-fit:contain;"> </div> <!-- Heading --> <div style="font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:700;color:#ede8de;margin-bottom:6px;line-height:1.1;">Install Timeout App</div> <div style="font-size:13px;color:#615d52;margin-bottom:24px;font-weight:300;">Get the full experience on your phone</div> <!-- Benefits --> <div style="background:rgba(201,168,76,0.055);border:1px solid rgba(201,168,76,0.12);border-radius:14px;padding:16px;margin-bottom:24px;text-align:left;"> <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;"> <span style="font-size:18px;">⚡</span> <div> <div style="font-size:13px;font-weight:600;color:#ede8de;">Order in seconds</div> <div style="font-size:11.5px;color:#615d52;margin-top:1px;">No browser, straight to the menu</div> </div> </div> <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;"> <span style="font-size:18px;">📶</span> <div> <div style="font-size:13px;font-weight:600;color:#ede8de;">Works offline too</div> <div style="font-size:11.5px;color:#615d52;margin-top:1px;">Browse the menu without internet</div> </div> </div> <div style="display:flex;align-items:center;gap:10px;"> <span style="font-size:18px;">🏠</span> <div> <div style="font-size:13px;font-weight:600;color:#ede8de;">Lives on your home screen</div> <div style="font-size:11.5px;color:#615d52;margin-top:1px;">Like a real app, no App Store needed</div> </div> </div> </div> <!-- Buttons --> <button id="installBtn" style="
       width:100%;
       background:linear-gradient(135deg,#d9b456 0%,#c9a84c 50%,#a67c1b 100%);
       color:#0a0900;
@@ -1686,13 +1771,13 @@ body.light-mode .faq-item p { color: #5c574a; }
            onclick="if(window.gtag)gtag('event', 'whatsapp_click', {'event_category': 'engagement', 'event_label': 'hero_button'});"> <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> Chat to order </a> <a href="https://www.google.com/maps/dir/?api=1&travelmode=driving&destination=Time%20Out%20Restaurant%2C%201245%20Sapele%20Street%2C%20Garki%202%2C%20Abuja%2C%20FCT%2C%20Nigeria" target="_blank" rel="noopener noreferrer"
            class="btn-directions"
            aria-label="Get directions to Time Out Restaurant, 1245 Sapele Street, Garki 2, Abuja (opens Google Maps)"
-           onclick="if(window.gtag)gtag('event', 'directions_click', {'event_category': 'engagement', 'event_label': 'hero_button'});"> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> Get directions </a> </div> <a class="hero-deal" href="#promoBanner" aria-label="See today's deal: Jollof Rice plus Chicken"> <span class="hero-deal-fire" aria-hidden="true">🔥</span> <span class="hero-deal-text"><strong>Today's deal: Jollof Rice + Chicken</strong><small>Limited time, tap to grab it before it finishes</small></span> <span class="hero-deal-price" data-promo-price>₦5,600</span> <span class="hero-deal-arrow" aria-hidden="true">→</span> </a> <div class="hero-trust"> <div class="trust-main"> <span class="trust-star" aria-hidden="true">★</span> <span>4.7 / 5 guest rating<small>Google listing · Abuja</small></span> </div> <span class="trust-sep" aria-hidden="true"></span> <span class="open-chip" data-open-status><span class="open-dot" aria-hidden="true"></span><span data-open-text>Open now · Closes 10pm</span></span> <span class="trust-sep" aria-hidden="true"></span> <div class="trust-main"> <span>Made for every craving<small>Rice · soups · grills · quick bites</small></span> </div> </div> </div> <div class="hero-visual" aria-hidden="false"> <div class="hero-visual-frame"> <img src="images/jollof-chicken.webp" alt="Smoky jollof rice with chicken at Time Out Restaurant, Abuja" width="640" height="520" fetchpriority="high" /> <div class="hero-visual-caption"> <strong>Time Out</strong> <span>Restaurant · Grill · Bar</span> </div> </div> <div class="hero-float-card hero-float--rating"> <span class="float-ico" aria-hidden="true">⭐</span> <span>Loved in Abuja<small>Fresh, hot &amp; made to order</small></span> </div> <div class="hero-float-card hero-float--delivery"> <span class="float-ico" aria-hidden="true">🛵</span> <span>20 to 35 min<small>Fast delivery &amp; pickup</small></span> </div> </div> </div> <div class="search-wrap"> <div class="search-inner"> <span class="search-icon"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg> </span> <input type="search" id="searchInput" placeholder="Search jollof, pepper soup, shawarma…" autocomplete="off" spellcheck="false" aria-label="Search menu items"/> <button class="search-clear" id="searchClear" aria-label="Clear search">✕</button> </div> </div>
+           onclick="if(window.gtag)gtag('event', 'directions_click', {'event_category': 'engagement', 'event_label': 'hero_button'});"> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> Get directions </a> </div> <a class="hero-deal" href="#promoBanner" aria-label="See today's deal: Jollof Rice plus Chicken"> <span class="hero-deal-fire" aria-hidden="true">🔥</span> <span class="hero-deal-text"><strong>Today's deal: Jollof Rice + Chicken</strong><small>Limited time, tap to grab it before it finishes</small></span> <span class="hero-deal-price" data-promo-price>₦5,600</span> <span class="hero-deal-arrow" aria-hidden="true">→</span> </a> <div class="hero-trust"> <div class="trust-main"> <span class="trust-star" aria-hidden="true">★</span> <span>4.7 / 5 guest rating<small>Google listing · Abuja</small></span> </div> <span class="trust-sep" aria-hidden="true"></span> <span class="open-chip" data-open-status><span class="open-dot" aria-hidden="true"></span><span data-open-text>Open now · Closes 10pm</span></span> <span class="trust-sep" aria-hidden="true"></span> <div class="trust-main"> <span>Made for every craving<small>Rice · soups · grills · quick bites</small></span> </div> </div> </div> <div class="hero-visual" aria-hidden="false"> <div class="hero-visual-frame"> <img src="images/jollof-chicken-480.webp" alt="Smoky jollof rice with chicken at Time Out Restaurant, Abuja" width="640" height="520" fetchpriority="high" decoding="async" /> <div class="hero-visual-caption"> <strong>Time Out</strong> <span>Restaurant · Grill · Bar</span> </div> </div> <div class="hero-float-card hero-float--rating"> <span class="float-ico" aria-hidden="true">⭐</span> <span>Loved in Abuja<small>Fresh, hot &amp; made to order</small></span> </div> <div class="hero-float-card hero-float--delivery"> <span class="float-ico" aria-hidden="true">🛵</span> <span>20 to 35 min<small>Fast delivery &amp; pickup</small></span> </div> </div> </div> <div class="search-wrap"> <div class="search-inner"> <span class="search-icon"> <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg> </span> <input type="search" id="searchInput" placeholder="Search jollof, pepper soup, shawarma…" autocomplete="off" spellcheck="false" aria-label="Search menu items"/> <button class="search-clear" id="searchClear" aria-label="Clear search">✕</button> </div> </div>
 </header> <!-- GOLD TICKER -->
 <div class="rd-ticker" aria-hidden="true"> <div class="rd-ticker-track"> <span>Smoky Jollof ✦ Pepper Soup ✦ Nigerian Soups ✦ Grills ✦ Shawarma ✦ Burgers ✦ Fresh Juice ✦ Cocktails ✦ Garki 2 · Abuja ✦</span> <span>Smoky Jollof ✦ Pepper Soup ✦ Nigerian Soups ✦ Grills ✦ Shawarma ✦ Burgers ✦ Fresh Juice ✦ Cocktails ✦ Garki 2 · Abuja ✦</span> </div>
 </div>
 <!-- ─── PROMO SECTION ─── -->
 <section class="promo-section" id="promoBanner" aria-label="Featured deal"> <div class="promo-card"> <!-- Animated glow orbs (CSS only, pointer-events:none) --> <div class="promo-orb promo-orb--left"  aria-hidden="true"></div> <div class="promo-orb promo-orb--right" aria-hidden="true"></div> <!-- Left: image --> <div class="promo-visual"> <div class="promo-img-frame"> <img
-          src="images/jollof-chicken.webp"
+          src="images/thumbs/jollof-chicken.webp"
           alt="Jollof Rice and Chicken"
           loading="lazy"
           decoding="async"
@@ -2079,9 +2164,56 @@ body.light-mode .faq-item p { color: #5c574a; }
 </section> <!-- ═══ VISIT US — "Your table. Your time." ═══ -->
 <section class="visit-section" id="find-us" aria-labelledby="visit-heading"> <div class="visit-inner"> <div class="rd-reveal"> <p class="visit-eyebrow">Visit us in Garki 2</p> <h2 class="visit-title" id="visit-heading">Your table.<br/><em>Your time.</em></h2> <p class="visit-lead">Visit Time Out Restaurant in Garki 2 for a relaxed meal, a catch-up with friends or your next favourite dish.</p> <div class="visit-info"> <div class="visit-row"> <span class="visit-row-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span> <div> <strong><a href="https://www.google.com/maps/dir/?api=1&travelmode=driving&destination=Time%20Out%20Restaurant%2C%201245%20Sapele%20Street%2C%20Garki%202%2C%20Abuja%2C%20FCT%2C%20Nigeria" target="_blank" rel="noopener noreferrer">1245 Sapele Street</a></strong> <span>Garki 2, <span class="city-emph">Abuja</span>, FCT, Nigeria</span> </div> </div> <div class="visit-row"> <span class="visit-row-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span> <div> <strong><a href="tel:+2349011724825">+234 901 172 4825</a></strong> <span>Restaurant phone, tap to call</span> </div> </div> <div class="visit-row"> <span class="visit-row-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg></span> <div> <strong>Opening hours</strong> <span>Mon to Sat 9am to 10pm · Sunday 12 noon to 10pm</span><br/> <span class="visit-open" data-open-status><span class="open-dot" aria-hidden="true"></span><span data-open-text>Open now · Closes 10pm</span></span> </div> </div> </div> <div class="visit-actions"> <a href="https://www.google.com/maps/dir/?api=1&travelmode=driving&destination=Time%20Out%20Restaurant%2C%201245%20Sapele%20Street%2C%20Garki%202%2C%20Abuja%2C%20FCT%2C%20Nigeria" target="_blank" rel="noopener noreferrer" class="btn-visit-directions"
            aria-label="Get directions to Time Out Restaurant (opens Google Maps)"
-           onclick="if(window.gtag)gtag('event', 'directions_click', {'event_category': 'engagement', 'event_label': 'visit_section'});"> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> Get directions </a> <a href="tel:+2349011724825" class="btn-visit-call" aria-label="Call Time Out Restaurant"> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg> Call restaurant </a> <button type="button" class="btn-visit-call" id="shareBtn" aria-label="Share Time Out Restaurant with friends"> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg> <span id="shareBtnText">Share with friends</span> </button> </div> </div> <div class="visit-map rd-reveal"> <div class="visit-map-frame"> <iframe title="Map, Time Out Restaurant, 1245 Sapele Street, Garki 2, Abuja"
-          src="https://www.google.com/maps?q=1245%20Sapele%20Street%2C%20Garki%202%2C%20Abuja%2C%20Nigeria&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe> </div> <div class="visit-map-badge" aria-hidden="true"> <strong>Time Out</strong> <span>Restaurant · Grill · Bar</span> </div> </div> </div>
-</section> <footer class="footer"> <div class="footer-logo">Timeout</div> <div class="footer-sub">Restaurant &bull; Grill &bull; Bar, Abuja</div> <nav class="footer-links-row" aria-label="Footer navigation"> <a href="https://wa.me/2349011724825?text=Hi%2C%20I%20want%20to%20place%20an%20order%20from%20Timeout%20Restaurant"
+           onclick="if(window.gtag)gtag('event', 'directions_click', {'event_category': 'engagement', 'event_label': 'visit_section'});"> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> Get directions </a> <a href="tel:+2349011724825" class="btn-visit-call" aria-label="Call Time Out Restaurant"> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg> Call restaurant </a> <button type="button" class="btn-visit-call" id="shareBtn" aria-label="Share Time Out Restaurant with friends"> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg> <span id="shareBtnText">Share with friends</span> </button> </div> </div> <div class="visit-map rd-reveal"> <div class="visit-map-frame" id="visitMapFrame" role="button" tabindex="0" aria-label="Load the map of Time Out Restaurant, 1245 Sapele Street, Garki 2, Abuja"
+       style="position:relative;cursor:pointer;min-height:clamp(340px,42vw,480px);display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg,#1a1812,#0d0c09);"
+       data-map-src="https://www.google.com/maps?q=1245%20Sapele%20Street%2C%20Garki%202%2C%20Abuja%2C%20Nigeria&output=embed">
+      <!-- 2G: the Google Maps embed pulls ~350 KB + 12 requests. It now loads
+           only when the visitor taps — the directions buttons work without it. -->
+      <div id="visitMapTap" style="text-align:center;padding:24px;color:#e2c06e;font-family:'Outfit',sans-serif;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:38px;height:38px;margin-bottom:10px;"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        <div style="font-size:15px;font-weight:700;letter-spacing:0.4px;">Tap to load the map</div>
+        <div style="font-size:12.5px;color:#a89a72;margin-top:5px;font-weight:400;">1245 Sapele Street, Garki 2, Abuja</div>
+      </div>
+    </div> <div class="visit-map-badge" aria-hidden="true"> <strong>Time Out</strong> <span>Restaurant · Grill · Bar</span> </div> </div> </div>
+</section> <script>
+/* Tap-to-load map: replaces the placeholder with the Google Maps iframe. */
+(function(){
+  var frame = document.getElementById('visitMapFrame');
+  if (!frame) return;
+  function load() {
+    if (frame.dataset.loaded) return;
+    frame.dataset.loaded = '1';
+    var f = document.createElement('iframe');
+    f.src = frame.getAttribute('data-map-src');
+    f.title = 'Map, Time Out Restaurant, 1245 Sapele Street, Garki 2, Abuja';
+    f.loading = 'lazy';
+    f.referrerPolicy = 'no-referrer-when-downgrade';
+    f.allowFullscreen = true;
+    f.style.cssText = 'width:100%;height:clamp(340px,42vw,480px);border:0;display:block;';
+    frame.style.minHeight = '';
+    frame.style.cursor = 'default';
+    frame.innerHTML = '';
+    frame.appendChild(f);
+    try { if (window.gtag) gtag('event', 'map_load', { event_category: 'engagement' }); } catch (e) {}
+  }
+  frame.addEventListener('click', load);
+  frame.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); load(); } });
+
+  /* Fast connections: load automatically when the map scrolls near the screen
+     (same behaviour as before). Slow connections / Save-Data: tap only. */
+  var c = navigator.connection || {};
+  var slow = (c.saveData === true) || /(^|-)2g$/.test(c.effectiveType || '') || c.effectiveType === 'slow-2g' || c.effectiveType === '3g';
+  if (!slow && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { io.disconnect(); load(); }
+      });
+    }, { rootMargin: '300px 0px' });
+    io.observe(frame);
+  }
+})();
+</script>
+<footer class="footer"> <div class="footer-logo">Timeout</div> <div class="footer-sub">Restaurant &bull; Grill &bull; Bar, Abuja</div> <nav class="footer-links-row" aria-label="Footer navigation"> <a href="https://wa.me/2349011724825?text=Hi%2C%20I%20want%20to%20place%20an%20order%20from%20Timeout%20Restaurant"
        target="_blank" class="footer-link"
        onclick="gtag('event', 'whatsapp_click', {'event_category': 'engagement', 'event_label': 'footer_link'});">WhatsApp</a> <a href="https://www.google.com/maps/dir/?api=1&travelmode=driving&destination=Time%20Out%20Restaurant%2C%201245%20Sapele%20Street%2C%20Garki%202%2C%20Abuja%2C%20FCT%2C%20Nigeria" target="_blank" rel="noopener noreferrer" class="footer-link">📍 Get Directions</a> <a href="visit-us.html" class="footer-link">Visit Us</a> <a href="contact.html" class="footer-link">Contact</a> <a href="/Privacy-policy.html" class="footer-link">Privacy Policy</a> <a href="/terms-and-conditions.html" class="footer-link">Terms &amp; Conditions</a> <a href="refund-policy.html" class="footer-link">Refund Policy</a> </nav> <div class="footer-contact-row"> <a class="footer-address-link" href="https://www.google.com/maps/dir/?api=1&travelmode=driving&destination=Time%20Out%20Restaurant%2C%201245%20Sapele%20Street%2C%20Garki%202%2C%20Abuja%2C%20FCT%2C%20Nigeria" target="_blank" rel="noopener noreferrer" aria-label="Get directions to 1245 Sapele Street, Garki 2, Abuja">📍 1245 Sapele Street, Garki 2, <span class="city-emph">Abuja</span>, Get directions</a> <a href="tel:+2349011724825">+234 901 172 4825</a> <span aria-hidden="true">·</span> <a href="tel:+2349061600052">+234 906 160 0052</a> </div> <div class="footer-divider"></div> <div class="footer-bottom"> <span class="footer-copy">&copy; 2025 Timeout Restaurant. All rights reserved.</span> <a href="https://wa.me/2349011724825?text=Hello%20Time%20Out%20Restaurant%2C%20I%20would%20like%20to%20place%20an%20order."
        target="_blank" rel="noopener noreferrer" class="footer-powered">Powered by <strong>Midex Edits</strong></a> </div> </footer>
@@ -2118,10 +2250,10 @@ body.light-mode .faq-item p { color: #5c574a; }
     });
   })();
 </script> <!-- menu, cart and checkout engine (external so the HTML parses faster) -->
-<script src="app.js?v=20261214"></script>
+<script src="app.js?v=20261215"></script>
 <script>
 if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('/sw.js?v=14', { updateViaCache: 'none' })
+  navigator.serviceWorker.register('/sw.js?v=15', { updateViaCache: 'none' })
     .then(function (reg) { try { reg.update(); } catch (e) {} })
     .catch(function () {});
   /* When a new worker takes control, reload once so this same visit

@@ -698,7 +698,7 @@ checkBtn.disabled   = count === 0 || !isWithinOrderingHours();
 
       return `
       <div class="cart-item">
-        <img class="cart-item-img" src="${imgUrl(item.img, false)}" alt="${label || item.name}" loading="lazy" decoding="async" referrerpolicy="no-referrer"/>
+        <img class="cart-item-img" src="${thumb(item.img)}" alt="${label || item.name}" loading="lazy" decoding="async" referrerpolicy="no-referrer"/>
         <div class="cart-item-info">
           <div class="cart-item-name">${label || item.name}</div>
           <div class="cart-item-price">${cartPriceHTML}</div>
