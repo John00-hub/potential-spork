@@ -1,5 +1,5 @@
 /* ===================================================
-   Timeout Restaurant — Service Worker  v11
+   Timeout Restaurant — Service Worker  v12
    Scope: /
    Strategy:
      • Pages / navigations  →  Network-first, cached shell when the
@@ -19,9 +19,9 @@
      • Bigger primary caches for the menu photography.
 =================================================== */
 
-const CACHE_NAME    = 'timeout-v11';
-const SHELL_CACHE   = 'timeout-shell-v11';
-const RUNTIME_CACHE = 'timeout-images-v11';
+const CACHE_NAME    = 'timeout-v12';
+const SHELL_CACHE   = 'timeout-shell-v12';
+const RUNTIME_CACHE = 'timeout-images-v12';
 const CACHE_PREFIX  = 'timeout';    /* only ever delete caches we own */
 
 /* ─── Core shell: cached on install ─── */

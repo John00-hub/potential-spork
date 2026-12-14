@@ -28,6 +28,16 @@
   @font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:600 700;font-display:swap;
     src:url("fonts/Cormorant-latin-ext.woff2") format("woff2");
     unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+/* ── PERF: skeleton cards while the menu fills in ── */
+    .card.skeleton { pointer-events: none; }
+    .card.skeleton .sk-img { background: linear-gradient(100deg, rgba(255,255,255,.04) 30%, rgba(255,255,255,.09) 50%, rgba(255,255,255,.04) 70%); background-size: 200% 100%; animation: skShimmer 1.4s ease-in-out infinite; }
+    .card.skeleton .sk-line { height: 12px; border-radius: 4px; margin: 10px 0; background: rgba(255,255,255,.07); }
+    .card.skeleton .sk-70 { width: 70%; }
+    .card.skeleton .sk-40 { width: 40%; }
+    .card.skeleton .sk-btn { height: 38px; border-radius: 10px; margin-top: 14px; background: rgba(255,255,255,.06); }
+    @keyframes skShimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+    /* Card index only exists to patch one card at a time; no layout cost */
+    #menuGrid > .card { content-visibility: auto; contain-intrinsic-size: auto 340px; }
 </style>
 <noscript></noscript> <!-- Paystack: loaded on demand at checkout (see payBtn handler) — no longer on first paint --> <!-- EmailJS removed: the library was loaded on every visit but never called --> <!-- ═══════════════════════════════════════════════════════
        FIREBASE — real-time price sync + site pause/resume
