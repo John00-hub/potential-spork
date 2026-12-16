@@ -1,5 +1,5 @@
 /* ===================================================
-   Timeout Restaurant — Service Worker  v16
+   Timeout Restaurant — Service Worker  v17
    Scope: /
    Strategy:
      • Pages / navigations  →  Network-first, cached shell when the
@@ -8,6 +8,9 @@
                                given file name) + background refresh
      • Other static assets  →  Cache-first (main.js, redesign.*, fonts)
      • API / Paystack / FB  →  Network-only (never cache)
+   v17 changes:
+     • Retired public /orders dashboard; sensitive order navigations are network-only.
+     • Bumped owned caches so any cached orders shell is cleared on activation.
    v16 changes:
      • Shawarma options: Goat removed, Garlic added (app.js).
    v15 changes (2G pass):
@@ -44,9 +47,9 @@
      • Bigger primary caches for the menu photography.
 =================================================== */
 
-const CACHE_NAME    = 'timeout-v16';
-const SHELL_CACHE   = 'timeout-shell-v16';
-const RUNTIME_CACHE = 'timeout-images-v16';
+const CACHE_NAME    = 'timeout-v17';
+const SHELL_CACHE   = 'timeout-shell-v17';
+const RUNTIME_CACHE = 'timeout-images-v17';
 const CACHE_PREFIX  = 'timeout';    /* only ever delete caches we own */
 
 /* ─── Core shell: cached on install ─── */
@@ -134,6 +137,13 @@ self.addEventListener('fetch', event => {
   /* Only handle GET */
   if (request.method !== 'GET') return;
 
+  /* Retired publicly exposed admin and orders pages: never serve or cache a stale offline copy. */
+  const path = new URL(url).pathname;
+  if (/^\/(?:orders|admin)(?:\.html)?(?:\/.*)?$/.test(path)) {
+    event.respondWith(fetch(request, { cache: 'no-store' }));
+    return;
+  }
+
   /* Never cache payments, analytics, Firebase */
   if (isNetworkOnly(url)) return;
 
@@ -172,7 +182,8 @@ function networkFirst(request) {
 
   var network = fetch(request).then(function (response) {
     clearTimeout(timer);
-    if (response && response.ok && response.type === 'basic' && request.url.indexOf('admin') === -1) {
+    var path = new URL(request.url).pathname;
+    if (response && response.ok && response.type === 'basic' && (path === '/' || path === '/index.html')) {
       var copy = response.clone();
       caches.open(SHELL_CACHE).then(function (c) { c.put('/', copy); });
     }
