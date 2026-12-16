@@ -137,9 +137,9 @@ self.addEventListener('fetch', event => {
   /* Only handle GET */
   if (request.method !== 'GET') return;
 
-  /* Retired publicly exposed admin and orders pages: never serve or cache a stale offline copy. */
+  /* Retired publicly exposed orders page: never serve or cache a stale offline copy. */
   const path = new URL(url).pathname;
-  if (/^\/(?:orders|admin)(?:\.html)?(?:\/.*)?$/.test(path)) {
+  if (/^\/orders(?:\.html)?(?:\/.*)?$/.test(path)) {
     event.respondWith(fetch(request, { cache: 'no-store' }));
     return;
   }
